@@ -61,6 +61,39 @@ body {
   overflow-x: clip;
 }
 
+/* The scrollbar is a red pill without a track, orange under the mouse. Touch screens keep their own. */
+@media (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 14px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--page);
+  }
+
+  /* The border looks like the page: the pill is thin, the strip where the mouse can grab it is not. */
+  ::-webkit-scrollbar-thumb {
+    border: 4px solid var(--page);
+    border-radius: 7px;
+    background-color: var(--red);
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover,
+  ::-webkit-scrollbar-thumb:active {
+    border-width: 3px;
+    background-color: var(--orange);
+  }
+}
+
+/* Firefox only takes two colours and a width. */
+@supports not selector(::-webkit-scrollbar) {
+  :root {
+    scrollbar-color: var(--red) var(--page);
+    scrollbar-width: thin;
+  }
+}
+
 a {
   color: inherit;
   text-decoration: none;
