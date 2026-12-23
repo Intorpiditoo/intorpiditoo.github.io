@@ -1,3 +1,4 @@
+import { initBuild } from './js/build.js';
 import { initCompare } from './js/compare.js';
 import { initLanguage } from './js/i18n.js';
 import { initMotion } from './js/motion.js';
@@ -15,3 +16,4 @@ initProjects();
 initCompare();
 initReplay();
 initMotion();
+initBuild();

@@ -1,7 +1,5 @@
 import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { t } from './i18n.js';
-import { calm } from './motion.js';
 
 /** "Built live": the hero of this page, built again in five steps inside a small screen. */
 export function initReplay() {
@@ -35,10 +33,11 @@ export function initReplay() {
     .to(all('.mini__box--photo'), { autoAlpha: 0 }, 2.2)
     .fromTo(
       all('.mini__photo'),
-      { autoAlpha: 1, clipPath: 'inset(100% 0% 0% 0%)', yPercent: 10 },
+      { clipPath: 'inset(100% 0% 0% 0%)', yPercent: 10 },
       { clipPath: 'inset(0% 0% 0% 0%)', yPercent: 0, duration: 1.1, immediateRender: false },
       2.2,
     )
+    .set(all('.mini__photo'), { autoAlpha: 1 }, 2.21)
 
     .call(say('replay.step4'), null, 3.5)
     .to(all('.mini__box:not(.mini__box--photo)'), { autoAlpha: 0, duration: 0.4, stagger: 0.12 }, 3.5)
@@ -57,7 +56,11 @@ export function initReplay() {
     .eventCallback('onUpdate', () => gsap.set(bar, { scaleX: timeline.progress() }));
 
   card.querySelector('.replay__button').addEventListener('click', () => timeline.restart());
-  if (calm) return;
-  gsap.set(bar, { scaleX: 0 });
-  ScrollTrigger.create({ trigger: card, start: 'top 70%', once: true, onEnter: () => timeline.restart() });
+
+  // The live build puts the card up with the finished screen on it, and the replay starts when the card is complete.
+  document.addEventListener('build:reset', () => {
+    timeline.pause().progress(1);
+    gsap.set(bar, { scaleX: 0 });
+  });
+  card.addEventListener('built', () => timeline.restart());
 }

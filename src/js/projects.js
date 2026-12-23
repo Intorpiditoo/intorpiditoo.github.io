@@ -27,7 +27,7 @@ export function initProjects() {
     const found = cards.filter(matches);
     if (cards.every((card) => card.hidden !== found.includes(card))) return; // same cards as before
 
-    // Finish the entrance animation first, or the cards would stay half visible.
+    // Stop the last filter animation first, or the cards would stay half visible.
     gsap.killTweensOf(cards);
     gsap.set(cards, { clearProps: 'all' });
     const before = Flip.getState(cards);

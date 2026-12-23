@@ -1,28 +1,33 @@
 import { gsap } from 'gsap';
-import { calm, onEnter } from './motion.js';
+import { calm } from './motion.js';
 
 const REST = 58; // where the handle stops by itself: enough to see both sides
 
+const stage = document.querySelector('.compare__stage');
+const handle = stage.querySelector('.compare__handle');
+const state = { at: REST };
+let target = REST;
+let touched = false; // the visitor has moved the handle
+
+function paint() {
+  stage.style.setProperty('--at', state.at);
+  handle.setAttribute('aria-valuenow', Math.round(state.at));
+}
+
+function moveTo(value, duration = 0.3) {
+  target = gsap.utils.clamp(0, 100, value);
+  gsap.to(state, { at: target, duration: calm ? 0 : duration, ease: 'power2.out', overwrite: true, onUpdate: paint });
+}
+
+/** For the live build: an agent drags the handle from the draft to its resting place. */
+export const openSlider = () => gsap.to(state, { at: target, duration: 1.4, ease: 'power2.inOut', onUpdate: paint });
+
 /** "From draft to live": the handle moves --at, the CSS cuts the two screens there. */
 export function initCompare() {
-  const stage = document.querySelector('.compare__stage');
-  const handle = stage.querySelector('.compare__handle');
-  const state = { at: REST };
-
-  const paint = () => {
-    stage.style.setProperty('--at', state.at);
-    handle.setAttribute('aria-valuenow', Math.round(state.at));
-  };
-
-  let target = REST;
-  const moveTo = (value, duration = 0.3) => {
-    target = gsap.utils.clamp(0, 100, value);
-    gsap.to(state, { at: target, duration: calm ? 0 : duration, ease: 'power2.out', overwrite: true, onUpdate: paint });
-  };
-
   // Press anywhere on the screen, then drag.
   const follow = ({ clientX }, duration) => {
     const { left, width } = stage.getBoundingClientRect();
+    touched = true;
     moveTo(((clientX - left) / width) * 100, duration);
   };
   stage.addEventListener('pointerdown', (event) => {
@@ -49,13 +54,19 @@ export function initCompare() {
     }[event.key];
     if (next === undefined) return;
     event.preventDefault();
+    touched = true;
     moveTo(next);
   });
 
-  // First time on screen: start from the draft and finish a good part of it.
-  if (!calm) {
+  // The live build starts from the draft.
+  document.addEventListener('build:reset', () => {
+    gsap.killTweensOf(state);
+    target = REST;
+    touched = false;
     state.at = 0;
-    gsap.to(state, { at: REST, duration: 1.9, ease: 'power3.inOut', onUpdate: paint, ...onEnter(stage, 'top 60%') });
-  }
+    paint();
+  });
+  // Who scrolls past in a hurry never sees the agent drag it: it goes to its place anyway.
+  handle.addEventListener('built', () => touched || moveTo(REST));
   paint();
 }

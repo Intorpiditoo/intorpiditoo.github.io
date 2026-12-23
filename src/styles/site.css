@@ -153,11 +153,9 @@ svg {
   color: var(--orange);
 }
 
-/* Each line is a window: the text inside slides up into it. It cuts only above and below. */
 .title .line {
   display: block;
   margin-left: -0.035em; /* the first letter lines up with the text below */
-  overflow-y: clip;
   white-space: nowrap;
 }
 
@@ -271,18 +269,17 @@ svg {
 /* ───────── Hero ───────── */
 
 .hero {
+  --tall: max(100svh - var(--bar), 640px); /* --bar is the status bar, in build.css */
   position: relative;
   container-type: inline-size;
-  height: 100svh;
-  min-height: 680px;
+  height: var(--tall);
   overflow: clip;
 }
 
-/* The nine letters are 4.03 em wide at this font width: this size fills the row from margin to margin.
-   The small offsets are the empty space the font leaves beside the P and the O. */
+/* The nine letters are 4.03 em wide at this font width: this size fills the row from margin to margin. */
 .hero__word {
   position: absolute;
-  inset: 88px calc(var(--gutter) - 0.016em) auto calc(var(--gutter) - 0.046em);
+  inset: 88px var(--gutter) auto;
   display: flex;
   justify-content: space-between;
   overflow: clip;
@@ -297,6 +294,15 @@ svg {
 
 .hero__word span {
   display: block;
+}
+
+/* The empty space the font leaves beside the P and the O stays out of the row. */
+.hero__word span:first-child {
+  margin-left: -0.046em;
+}
+
+.hero__word span:last-child {
+  margin-right: -0.016em;
 }
 
 .hero__me {
@@ -316,6 +322,11 @@ svg {
 
 .hero__left,
 .hero__right {
+  /* 1% of the width, or less when the window is short, so that both columns stay under the big word.
+     The word starts at 88px and is 0.181 of the row high. The left column takes 17.7 steps
+     and 140px that never shrink, with 52px below it and 30px of air above. */
+  --step: min(1cqw, (var(--tall) - 88px - 0.181 * (100cqw - 2 * var(--gutter)) - 222px) / 17.7);
+  --gap: clamp(12px, 1.8 * var(--step), 26px);
   position: absolute;
   bottom: 52px;
 }
@@ -335,7 +346,7 @@ svg {
 
 .hero__hi {
   display: block;
-  font: 400 clamp(38px, 3.9cqw, 64px) / 1 var(--hand);
+  font: 400 clamp(38px, 3.9 * var(--step), 64px) / 1 var(--hand);
   rotate: -4deg;
   transform-origin: 0 100%;
 }
@@ -343,14 +354,14 @@ svg {
 .hero__name {
   display: block;
   margin: 6px 0 0 -0.05em;
-  font: 800 clamp(88px, 10.4cqw, 176px) / 0.8 var(--display);
+  font: 800 clamp(88px, 10.4 * var(--step), 176px) / 0.8 var(--display);
   letter-spacing: -0.05em;
   text-transform: uppercase;
 }
 
 .hero__role {
-  margin-top: 26px;
-  font-size: clamp(19px, 1.6cqw, 26px);
+  margin-top: var(--gap);
+  font-size: clamp(19px, 1.6 * var(--step), 26px);
   font-weight: 600;
   line-height: 1.3;
   color: var(--orange);
@@ -365,7 +376,7 @@ svg {
   align-items: center;
   gap: 12px;
   height: 54px;
-  margin-top: 26px;
+  margin-top: var(--gap);
   padding-inline: 24px 20px;
   border-radius: 10px;
   background: var(--text);
@@ -388,14 +399,14 @@ svg {
 }
 
 .hero__line {
-  font: 800 clamp(30px, 2.95cqw, 50px) / 0.98 var(--display);
+  font: 800 clamp(30px, 2.95 * var(--step), 50px) / 0.98 var(--display);
   font-stretch: 75%;
   letter-spacing: -0.015em;
   white-space: nowrap;
 }
 
 .numbers {
-  margin-top: 26px;
+  margin-top: var(--gap);
 }
 
 .numbers li {
@@ -428,17 +439,6 @@ svg {
   70%,
   to {
     box-shadow: 0 0 0 12px rgb(255 91 31 / 0%);
-  }
-}
-
-/* The script adds .is-ready and plays the entrance. If it never runs, the hero shows up after 3 s. */
-.js .hero:not(.is-ready) > * {
-  animation: show 0.01s 3s both;
-}
-
-@keyframes show {
-  from {
-    opacity: 0;
   }
 }
 
@@ -761,7 +761,7 @@ svg {
   gap: 48px;
 }
 
-/* --done goes from 0 to 1 while the list crosses the screen. */
+/* --done goes from 0 to 1 while an agent draws the line (fills.js). */
 .steps {
   --done: 1;
   position: relative;
@@ -831,11 +831,14 @@ svg {
 
 .jobs {
   margin-top: 40px;
-  border-bottom: 1px solid var(--line);
 }
 
 .job {
   border-top: 1px solid var(--line);
+}
+
+.job:last-child {
+  border-bottom: 1px solid var(--line);
 }
 
 .job summary {
@@ -927,11 +930,14 @@ svg {
 
 .rows {
   margin-top: 36px;
-  border-bottom: 1px solid var(--line);
 }
 
 .rows li {
   border-top: 1px solid var(--line);
+}
+
+.rows li:last-child {
+  border-bottom: 1px solid var(--line);
 }
 
 .rows a {
@@ -1260,6 +1266,7 @@ svg {
 
   .hero__left,
   .hero__right {
+    --gap: 26px;
     position: relative;
     inset: auto;
     width: auto;

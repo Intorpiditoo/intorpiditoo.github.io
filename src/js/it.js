@@ -34,7 +34,7 @@ export default {
   'projects.pos': 'La cassa di un mercatino di Natale: contanti con il resto, ricevute, e funziona anche offline.',
   'projects.posTests': '110 test',
   'projects.site':
-    'Il sito di un’officina: chiedi un preventivo allegando il disegno. Progetto finale del corso di Frontend dell’ITS.',
+    'Il sito di un’officina, per chiedere preventivi. Progetto finale del corso di Frontend dell’ITS.',
   'projects.siteTests': '29 test',
   'projects.api': 'Una API REST con login. Un push la costruisce, la pubblica e controlla che risponda.',
   'projects.demo': 'Prova la demo',
@@ -110,4 +110,12 @@ export default {
 
   'footer.made': 'Fatto con Vite, GSAP e Lenis.',
   'footer.top': 'Torna su',
+
+  'status.label': 'Stato della costruzione',
+  'status.agent': '{n} agente',
+  'status.agents': '{n} agenti',
+  'status.layers': '{n} / {total} livelli',
+  'status.building': 'In costruzione',
+  'status.live': 'Online',
+  'status.replay': 'Rivedi tutta la pagina',
 };
