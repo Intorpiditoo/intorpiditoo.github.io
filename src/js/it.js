@@ -7,12 +7,18 @@ export default {
 
   'nav.skip': 'Vai ai progetti',
   'nav.label': 'Sezioni',
-  'nav.language': 'English', // the button names the other language
   'nav.projects': 'Progetti',
   'nav.about': 'Chi sono',
   'nav.journey': 'Percorso',
   'nav.contact': 'Contatti',
+  'nav.talk': 'Parliamone',
 
+  'lang.code': 'EN', // the button names the other language
+  'lang.name': 'English',
+
+  'hero.what': 'Full stack developer',
+  'hero.makes': 'Web app · API · agenti',
+  'hero.free': 'Disponibile per <br>nuovi progetti',
   'hero.portrait': 'Ritratto di Fede, capelli scuri e ricci, illuminato di rosso da un lato',
   'hero.hi': 'Ciao, sono',
   'hero.role': 'Full stack developer &amp; agenti AI',
@@ -111,11 +117,11 @@ export default {
   'footer.made': 'Fatto con Vite, GSAP e Lenis.',
   'footer.top': 'Torna su',
 
-  'status.label': 'Stato della costruzione',
-  'status.agent': '{n} agente',
-  'status.agents': '{n} agenti',
-  'status.layers': '{n} / {total} livelli',
-  'status.building': 'In costruzione',
+  'status.label': 'Stato della costruzione e lingua',
+  'status.agent': '<b>{n}</b> agente',
+  'status.agents': '<b>{n}</b> agenti',
+  'status.layers': '<b>{n}</b> / {total} livelli',
+  'status.building': 'In corso',
   'status.live': 'Online',
   'status.replay': 'Rivedi tutta la pagina',
 };

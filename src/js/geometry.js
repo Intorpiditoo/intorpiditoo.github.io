@@ -1,7 +1,8 @@
 // Where things are. Everything is in page coordinates, so agents and boxes scroll with the page.
 
 const TOP_BAR = 72;
-const STATUS_BAR = 44; // --bar in build.css
+const ISLAND = 60; // --island in build.css
+const HALF_ISLAND = 240; // half of its width
 
 /** What is on screen. Read once per frame, before anything moves. `filming` comes from film.js. */
 export const view = { x: 0, y: 0, width: 0, height: 0, atEnd: false, filming: false };
@@ -14,11 +15,17 @@ export function readView() {
   view.atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
 }
 
-/** The two heights, in page coordinates, between which the page is free: under the top bar, over the status bar. */
+/** The two heights, in page coordinates, between which the page is free: under the top bar, over the island. */
 export const ceiling = () => view.y + TOP_BAR;
-export const floor = () => view.y + view.height - STATUS_BAR;
+export const floor = () => view.y + view.height - ISLAND;
 
-/** The free part of the screen, between the two bars. */
+/** How far from the island something is, sideways. Below 0 the island is in front of it. */
+const beside = (left, right = left) => Math.max(left - view.x - view.width / 2, view.x + view.width / 2 - right) - HALF_ISLAND;
+
+/** The lowest an agent can go at a given x: down to the edge of the window, or on top of the island and just beside it. */
+export const lowest = (x) => floor() + ISLAND * Math.min(1, Math.max(0, (beside(x) - 30) / 90));
+
+/** The part of the screen where free agents wait. */
 export const stage = () => ({
   left: view.x + 14,
   right: view.x + view.width - 46,
@@ -27,9 +34,10 @@ export const stage = () => ({
 });
 
 /** Is it above, below or here, on the screen? With `margin` it must show at least that much at the bottom. */
-export function whereIs({ y, h }, margin = 0) {
+export function whereIs({ x, y, w, h }, margin = 0) {
   if (y + h < ceiling()) return 'above';
-  if (y > floor() - margin && !view.atEnd) return 'below'; // at the end of the page nothing else can come up
+  const bottom = beside(x, x + w) < 0 ? floor() : view.y + view.height;
+  if (y > bottom - margin && !view.atEnd) return 'below'; // at the end of the page nothing else can come up
   return 'here';
 }
 

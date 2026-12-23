@@ -10,6 +10,7 @@
   --card: #151518;
   --text: #f2f1ee;
   --red: #e3261b;
+  --deep-red: linear-gradient(#c3261b, #a1140d); /* only for PORTFOLIO, from the top of the letters to their foot */
   --orange: #ff5b1f;
   --muted: rgb(242 241 238 / 66%);
   --line: rgb(242 241 238 / 13%);
@@ -19,6 +20,7 @@
   --hand: 'Caveat Brush', cursive; /* only for "Hi, I'm" */
 
   --gutter: clamp(20px, 2.78vw, 56px);
+  --word-top: clamp(120px, 15.6svh, 140px); /* where PORTFOLIO starts: the top bar and two notes are above it */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   /* Fades the portrait into the page: the photo cuts the shoulders and the chest. */
   --fade: linear-gradient(#000 74%, transparent 99%), linear-gradient(90deg, transparent, #000 14% 88%, transparent);
@@ -219,12 +221,38 @@ svg {
   color: var(--orange);
 }
 
-.nav__links span {
+.nav__end {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.nav__talk {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-block: 10px;
+  font-weight: 600;
+}
+
+.nav__talk svg {
+  width: 18px;
+  margin-right: -2px; /* the tip of the arrow ends exactly where the page does */
+  color: var(--orange);
+  transition: translate 0.35s var(--ease);
+}
+
+.nav__talk:hover svg {
+  translate: 3px 0;
+}
+
+:is(.nav__links, .nav__talk) span {
   position: relative;
 }
 
 /* The line opens from the middle of the word towards both ends. */
-.nav__links span::after {
+:is(.nav__links, .nav__talk) span::after {
   content: '';
   position: absolute;
   inset: auto 0 0;
@@ -234,48 +262,62 @@ svg {
   transition: scale 0.4s var(--ease);
 }
 
-.nav__links a:hover span::after,
+:is(.nav__links a, .nav__talk):hover span::after,
 .nav__links a[aria-current] span::after {
   scale: 1 1;
-}
-
-.lang {
-  justify-self: end;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 38px;
-  padding-inline: 12px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--page);
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.lang:hover {
-  border-color: var(--orange);
-  color: var(--orange);
-}
-
-.lang svg {
-  width: 17px;
 }
 
 /* ───────── Hero ───────── */
 
 .hero {
-  --tall: max(100svh - var(--bar), 640px); /* --bar is the status bar, in build.css */
+  /* As tall as the window, or taller when the two columns would not fit under the big word.
+     The word is 0.181 of the row high, the left column at its smallest is 281px. */
+  --word: 0.181 * (100vw - 2 * var(--gutter));
+  --tall: max(100svh, var(--word-top) + var(--word) + 343px);
   position: relative;
   container-type: inline-size;
   height: var(--tall);
   overflow: clip;
 }
 
+/* What I do and whether I am free, in small print between the top bar and the big word. */
+.hero__notes {
+  position: absolute;
+  inset: auto var(--gutter) calc(100% - var(--word-top) + 16px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: clamp(13px, 0.62vw, 16px);
+  font-weight: 700;
+  line-height: 1.46;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.hero__notes p:first-child span {
+  display: block;
+}
+
+/* The red of the page, a touch lighter: at this size it would be hard to read. */
+.hero__notes p:first-child span:first-child {
+  color: color-mix(in srgb, var(--red) 90%, #fff);
+}
+
+.hero__notes p:last-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Two lines only on a phone. */
+.hero__notes br {
+  display: none;
+}
+
 /* The nine letters are 4.03 em wide at this font width: this size fills the row from margin to margin. */
 .hero__word {
   position: absolute;
-  inset: 88px var(--gutter) auto;
+  inset: var(--word-top) var(--gutter) auto;
   display: flex;
   justify-content: space-between;
   overflow: clip;
@@ -284,12 +326,18 @@ svg {
   font-weight: 800;
   font-stretch: 62%;
   line-height: 0.73;
-  color: var(--red);
   user-select: none;
 }
 
 .hero__word span {
   display: block;
+}
+
+.hero__word span,
+.mini__word i {
+  background: var(--deep-red);
+  background-clip: text;
+  color: transparent;
 }
 
 /* The empty space the font leaves beside the P and the O stays out of the row. */
@@ -305,9 +353,9 @@ svg {
   position: absolute;
   inset: auto 0 0;
   /* The highest tuft of hair reaches the lower bar of the F in any window.
-     88px is where the word starts, 0.104 of the row is the way down to that bar,
+     0.104 of the row is the way down to that bar from the top of the word,
      and 0.93 skips the empty strip above the hair in the photo. */
-  height: calc((100% - 88px - 0.104 * (100cqw - 2 * var(--gutter))) / 0.93);
+  height: calc((100% - var(--word-top) - 0.104 * (100cqw - 2 * var(--gutter))) / 0.93);
   width: auto;
   margin-inline: auto;
   mask: var(--fade);
@@ -319,12 +367,11 @@ svg {
 .hero__left,
 .hero__right {
   /* 1% of the width, or less when the window is short, so that both columns stay under the big word.
-     The word starts at 88px and is 0.181 of the row high. The left column takes 17.7 steps
-     and 140px that never shrink, with 52px below it and 30px of air above. */
-  --step: min(1cqw, (var(--tall) - 88px - 0.181 * (100cqw - 2 * var(--gutter)) - 222px) / 17.7);
+     The left column takes 17.7 steps and 140px that never shrink, with 56px below it and 30px of air above. */
+  --step: min(1cqw, (var(--tall) - var(--word-top) - var(--word) - 226px) / 17.7);
   --gap: clamp(12px, 1.8 * var(--step), 26px);
   position: absolute;
-  bottom: 52px;
+  bottom: 56px; /* the island floats just below this line: see scroll-padding-bottom in build.css */
 }
 
 .hero__left {
@@ -419,22 +466,38 @@ svg {
   color: var(--orange);
 }
 
+.numbers .pulse {
+  margin-left: 14px;
+  background: var(--orange);
+}
+
+/* A small light: something is on. */
 .pulse {
+  position: relative;
   width: 9px;
   height: 9px;
-  margin-left: 14px;
   border-radius: 50%;
-  background: var(--orange);
+  background: var(--red);
+}
+
+/* Its wave changes only size and opacity: the graphics card moves it alone, and the build stays smooth. */
+.pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
   animation: pulse 2s infinite;
 }
 
 @keyframes pulse {
   from {
-    box-shadow: 0 0 0 0 rgb(255 91 31 / 60%);
+    opacity: 0.6;
   }
   70%,
   to {
-    box-shadow: 0 0 0 12px rgb(255 91 31 / 0%);
+    opacity: 0;
+    scale: 3.7;
   }
 }
 
@@ -938,7 +1001,7 @@ svg {
 
 .rows a {
   display: grid;
-  grid-template-columns: 130px 1fr 26px;
+  grid-template-columns: min(130px, 30vw) 1fr 26px;
   align-items: center;
   height: 72px;
   background: linear-gradient(var(--orange) 0 0) 0 / 0 no-repeat;
@@ -950,13 +1013,13 @@ svg {
 }
 
 .rows b {
-  font: 800 27px/1 var(--display);
+  font: 800 min(27px, 7vw) / 1 var(--display);
   letter-spacing: -0.025em;
 }
 
 .rows a:hover,
 .rows a:focus-visible {
-  padding-inline: 20px;
+  padding-inline: min(20px, 2vw);
   background-size: 100%;
   color: var(--page);
 }
@@ -1050,21 +1113,25 @@ svg {
   position: absolute;
 }
 
+/* The top bar and the two notes. */
 .mini__nav {
-  inset: 2.6em 3em auto;
-  height: 1.6em;
+  inset: 1.7em 3em auto;
+  height: 6.7em;
   background:
-    linear-gradient(var(--text) 0 0) 0 / 6em 100% no-repeat,
-    linear-gradient(var(--muted) 0 0) 50% / 28em 60% no-repeat,
-    linear-gradient(var(--muted) 0 0) 100% / 6em 100% no-repeat;
+    linear-gradient(var(--text) 0 0) 0 0 / 6em 1.6em,
+    linear-gradient(var(--muted) 0 0) 50% 0.3em / 28em 1em,
+    linear-gradient(var(--text) 0 0) 100% 0.3em / 5em 1em,
+    linear-gradient(var(--red) 0 0) 0 4.5em / 10em 0.8em,
+    linear-gradient(var(--text) 0 0) 0 5.8em / 12em 0.8em,
+    linear-gradient(var(--text) 0 0) 100% 5.2em / 14em 0.8em;
+  background-repeat: no-repeat;
 }
 
 .mini__word {
-  inset: 7em 2.6em auto 1.9em;
+  inset: 9.7em 2.6em auto 1.9em;
   display: flex;
   justify-content: space-between;
   overflow: clip;
-  color: var(--red);
 }
 
 .mini__word i {
@@ -1075,8 +1142,8 @@ svg {
 .mini__photo {
   z-index: 1;
   inset: auto 0 0;
-  width: 36.9em;
-  height: 49.2em;
+  width: 34.6em;
+  height: 46.1em;
   margin-inline: auto;
 }
 
@@ -1146,19 +1213,19 @@ svg {
 }
 
 .mini__box--nav {
-  inset: 2.6em 3em auto;
+  inset: 1.7em 3em auto;
   height: 1.6em;
 }
 
 .mini__box--word {
-  inset: 7em 3em auto;
+  inset: 9.7em 3em auto;
   height: 16.6em;
 }
 
 .mini__box--photo {
   inset: auto 0 0;
-  width: 31em;
-  height: 44em;
+  width: 29em;
+  height: 41.3em;
   margin-inline: auto;
   background: #3a3a40;
 }
@@ -1242,9 +1309,21 @@ svg {
     padding-top: 88px;
   }
 
+  :root {
+    --word-top: 132px;
+  }
+
   .hero {
     height: auto;
-    padding: calc(27cqw + 60px) var(--gutter) 40px;
+    padding: calc(27cqw + var(--word-top) - 28px) var(--gutter) 40px;
+  }
+
+  .hero__notes {
+    font-size: clamp(11px, 3.1vw, 13px);
+  }
+
+  .hero__notes br {
+    display: inline;
   }
 
   /* Here cqw already leaves the margins out. */

@@ -1,13 +1,14 @@
 import it from './it.js';
+import { calm } from './motion.js';
 
 // English is read from the page itself, so every English text exists in one place only.
 const en = {
   'page.title': document.title,
   'page.description': document.querySelector('meta[name="description"]').content,
   'projects.found': 'Projects found: {n}',
-  'status.agent': '{n} agent',
-  'status.agents': '{n} agents',
-  'status.layers': '{n} / {total} layers',
+  'status.agent': '<b>{n}</b> agent',
+  'status.agents': '<b>{n}</b> agents',
+  'status.layers': '<b>{n}</b> / {total} layers',
   'status.building': 'Building',
   'status.live': 'Live',
   'replay.step1': 'Empty screen',
@@ -70,6 +71,8 @@ const memory = {
 
 /** Priority: ?lang=it in the address, then the last choice, then English. */
 export function initLanguage() {
+  if (calm) document.querySelector('.nav__end').prepend(button); // no agents, no island: it moves to the top bar
+
   const wanted = new URLSearchParams(location.search).get('lang') ?? memory.read();
   if (wanted !== current && Object.hasOwn(dictionaries, wanted)) setLanguage(wanted);
 

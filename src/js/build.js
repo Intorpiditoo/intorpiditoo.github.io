@@ -10,7 +10,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { addAgents, agents, chooseSpots, flight, initAgents, moveAgents, nearest, overlay, release, removeAgent } from './agents.js';
 import { fills } from './fills.js';
-import { ceiling, corner, distance, floor, measure, mix, readView, tiltOf, view, whereIs } from './geometry.js';
+import { ceiling, corner, distance, floor, lowest, measure, mix, readView, tiltOf, view, whereIs } from './geometry.js';
 import { t } from './i18n.js';
 import { calm, jumpTo } from './motion.js';
 
@@ -21,7 +21,7 @@ const PACE = 0.04; // seconds between one layer and the next
 const SEATS = [[1, 0], [0, 1], [0.5, 1]]; // where the helpers stand around a big box
 
 const { clamp } = gsap.utils;
-const bar = document.querySelector('.status');
+const island = document.querySelector('.status');
 const parts = [...document.querySelectorAll('.hero, .section, .footer')];
 
 let layers = [];
@@ -43,7 +43,7 @@ export async function initBuild() {
   initAgents();
   layers = findLayers();
 
-  bar.querySelector('button').addEventListener('click', replay);
+  island.querySelector('.status__replay').addEventListener('click', replay);
   document.addEventListener('lang:change', showStatus);
   document.addEventListener('focusin', showFocused);
 
@@ -62,7 +62,7 @@ export function replay() {
 /** What the agents are doing. The film goes slower or faster after this. */
 export function activity() {
   if (!total) return 'hero'; // about to start
-  if (built === total) return bar.classList.contains('has-agent') ? 'done' : 'finale';
+  if (built === total) return island.classList.contains('has-agent') ? 'done' : 'finale';
   if ([...jobs].some(({ layer }) => layer.kind === 'handle')) return 'slider';
   // In a low window the last pieces of the hero are below the screen: only then it is left unfinished.
   const inHero = layers.filter(({ part }) => part === parts[0]);
@@ -172,7 +172,7 @@ function begin() {
     }),
   );
   ScrollTrigger.refresh(); // clamp takes effect only when the page is measured again
-  bar.hidden = false;
+  island.hidden = false;
   showStatus();
   showFocused();
   gsap.ticker.add(frame);
@@ -209,7 +209,7 @@ function placesToWait(time) {
   return [missing.rects, missing.rects.length ? 'missing' : 'nothing'];
 }
 
-/** A layer is on screen when 40 pixels of it show above the status bar, or all of it if it is smaller. */
+/** A layer is on screen when 40 pixels of it show, or all of it if it is smaller. */
 const some = ({ h }) => Math.min(h, 40);
 
 /** How much of a layer must show before its turn comes. */
@@ -224,7 +224,10 @@ function enough({ kind, part, rect }) {
 /** Where a layer is now: 'here' when its turn can come. */
 function locate(layer) {
   layer.rect = measure(layer.el, layer);
-  return layer.fixed ? 'here' : whereIs(layer.rect, enough(layer));
+  if (layer.fixed) return 'here';
+  // The handle is about to cross the whole slider: the slider must be over the island, not only its left edge.
+  const rect = layer.kind === 'handle' ? measure(layer.el.parentElement) : layer.rect;
+  return whereIs(rect, enough(layer));
 }
 
 /** Its section has started, and what it sits on or waits for is there. */
@@ -274,11 +277,12 @@ function start(layer, hands) {
   layer.job = job;
   jobs.add(job);
 
-  // Where the box goes on behind one of the two bars, or up to the side like the footer, the agents stay in sight.
+  // Where the box goes on under the top bar, under the island or out of the screen, the agents stay in sight.
   const visible = ({ x, y }) => {
     if (layer.fixed) return { x, y };
-    const hidden = clamp(0, 24, job.rect.y + job.rect.h - floor() + 8);
-    return { x: Math.min(x, view.x + view.width - 20), y: clamp(ceiling(), floor() - 8 - hidden, y) };
+    const edge = lowest(x) - 16;
+    const beyond = clamp(0, 16, job.rect.y + job.rect.h - edge);
+    return { x: Math.min(x, view.x + view.width - 20), y: clamp(ceiling(), edge - beyond, y) };
   };
   const route = flight(lead, () => visible(corner(job.rect, job.w, job.h)));
   lead.place = () => {
@@ -403,9 +407,9 @@ function leave(agent) {
   showStatus();
 }
 
-/** The white cursor would look like the visitor's own: it goes to rest in the status bar, beside the count. */
+/** The white cursor would look like the visitor's own: it goes to rest in the island, beside the count. */
 function park(agent) {
-  const icon = bar.querySelector('.status__icon');
+  const icon = island.querySelector('.status__icon');
   const way = { gone: 0 };
   const route = flight(agent, () => {
     const { left, top } = icon.getBoundingClientRect();
@@ -418,7 +422,7 @@ function park(agent) {
     ease: 'power3.inOut',
     onComplete() {
       agent.cursor.hidden = agent.shadow.hidden = true;
-      bar.classList.add('has-agent');
+      island.classList.add('has-agent');
       gsap.ticker.remove(frame); // the page is finished: nothing left to move
     },
   });
@@ -426,11 +430,11 @@ function park(agent) {
 
 function showStatus() {
   const n = agents.length;
-  const say = (name, text) => (bar.querySelector(`.status__${name}`).textContent = text);
+  const say = (name, text) => (island.querySelector(`.status__${name}`).innerHTML = text);
   say('agents', t(n === 1 ? 'status.agent' : 'status.agents', { n }));
   say('layers', t('status.layers', { n: built, total }));
   say('state', t(live ? 'status.live' : 'status.building'));
-  bar.classList.toggle('is-live', live);
-  if (!live) bar.classList.remove('has-agent');
-  bar.style.setProperty('--built', total ? built / total : 0);
+  island.classList.toggle('is-live', live);
+  if (!live) island.classList.remove('has-agent');
+  island.style.setProperty('--built', total ? built / total : 0);
 }

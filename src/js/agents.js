@@ -103,7 +103,7 @@ export function chooseSpots(time, places, mood) {
   const { left, right, top, bottom } = stage();
   const inside = ({ x, y }) => x >= left && x <= right && y >= top && y <= bottom;
   const reach = 60 + 120 / places.length; // the fewer the places, the wider the crowd around them
-  let choosing = 0;
+  let chosen = 0;
 
   for (const agent of agents) {
     if (agent.place) continue;
@@ -111,8 +111,11 @@ export function chooseSpots(time, places, mood) {
       agent.mood = mood;
       agent.until = Math.min(agent.until, time + random(0, 0.5)); // not all together
     }
-    if (agent.spot && inside(agent.spot) && time < agent.until) continue;
-    if (++choosing > 3) break; // looking under every spot takes time: the others choose in the next frames
+    const behind = !inside(agent.spot ?? agent); // the page has scrolled on without it
+    if (agent.spot && !behind && time < agent.until) continue;
+    // Looking under every spot takes time: one agent in each frame, up to three when the page leaves them behind.
+    if (chosen >= (behind ? 3 : 1)) continue;
+    chosen++;
 
     let best = -Infinity;
     for (let i = 0; i < 12; i++) {

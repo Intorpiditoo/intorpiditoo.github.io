@@ -35,16 +35,22 @@
           <li><a href="#contact"><b data-build="number">04</b> <span data-build="text" data-i18n="nav.contact">Contact</span></a></li>
         </ul>
       </nav>
-      <!-- It is written in the language it leads to. -->
-      <button data-build="box" class="lang" type="button" lang="it">
-        <svg data-build="picture" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.500 2.500 3.800 5.600 3.800 9s-1.300 6.500-3.800 9c-2.500-2.500-3.800-5.600-3.800-9s1.300-6.500 3.800-9z" /></svg>
-        <span data-build="text" data-i18n="nav.language">Italiano</span>
-      </button>
+      <div class="nav__end">
+        <a class="nav__talk" href="#contact"><span data-build="text" data-i18n="nav.talk">Let's talk</span> <svg data-build="picture" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" /></svg></a>
+      </div>
     </header>
 
     <main>
       <!-- ───────── Hero ───────── -->
       <section class="hero" id="top">
+        <div class="hero__notes">
+          <p>
+            <span data-build="text" data-i18n="hero.what">Full stack developer</span>
+            <span data-build="text" data-i18n="hero.makes">Web apps · APIs · agents</span>
+          </p>
+          <p><i data-build="picture" class="pulse" aria-hidden="true"></i> <span data-build="text" data-i18n="hero.free">Available for <br />new projects</span></p>
+        </div>
+
         <p data-build="word" class="hero__word" aria-hidden="true"><span>P</span><span>O</span><span>R</span><span>T</span><span>F</span><span>O</span><span>L</span><span>I</span><span>O</span></p>
 
         <img data-build="picture" data-big data-after=".hero__word" class="hero__me" src="/src/assets/me.webp" width="1200" height="1599" fetchpriority="high" alt="Portrait of Fede, dark curly hair, lit in red from one side" data-i18n-attr="alt:hero.portrait" />
@@ -265,16 +271,17 @@
       <a data-build="text" class="link" href="#top" data-i18n="footer.top">Back to top</a>
     </footer>
 
-    <!-- ───────── Status of the live build: build.js writes the numbers and shows it ───────── -->
-    <div class="status" role="group" aria-label="Build status" data-i18n-attr="aria-label:status.label" hidden>
+    <!-- ───────── The island: how the live build is going (build.js writes it), the language and the replay ───────── -->
+    <div class="status" role="group" aria-label="Build status and language" data-i18n-attr="aria-label:status.label" hidden>
       <svg class="status__icon" viewBox="0 0 30 32" aria-hidden="true"><path d="M3 3v24.500l6.900-6.100h13.300z" /></svg>
       <span class="status__agents"></span>
       <span class="status__layers"></span>
       <span class="status__line" aria-hidden="true"><i></i></span>
       <span class="status__state"></span>
-      <button type="button" class="status__replay" aria-label="Replay the whole page" data-i18n-attr="aria-label:status.replay">
+      <!-- It is written in the language it leads to. -->
+      <button type="button" class="lang" lang="it" title="Italiano" data-i18n="lang.code" data-i18n-attr="title:lang.name">IT</button>
+      <button type="button" class="status__replay" aria-label="Replay the whole page" title="Replay the whole page" data-i18n-attr="aria-label:status.replay; title:status.replay">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.700L3 8M3 3v5h5" /></svg>
-        <span data-i18n="replay.button">Replay</span>
       </button>
     </div>
 
