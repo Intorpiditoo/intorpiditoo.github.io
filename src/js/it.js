@@ -7,7 +7,7 @@ export default {
 
   'nav.skip': 'Vai ai progetti',
   'nav.label': 'Sezioni',
-  'nav.language': 'Lingua',
+  'nav.language': 'English', // the button names the other language
   'nav.projects': 'Progetti',
   'nav.about': 'Chi sono',
   'nav.journey': 'Percorso',

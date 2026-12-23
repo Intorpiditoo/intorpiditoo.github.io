@@ -57,35 +57,42 @@ export const fills = {
   /** A surface with other layers on it. */
   box: (job) => gsap.to(job.box.grey, { opacity: 0, duration: job.layer.big ? 0.35 : 0.18 }),
 
-  /** PORTFOLIO: a wipe from the top with the agent on the edge, then it flickers on like a sign. */
+  /** PORTFOLIO: a sign still switched off comes down with the agent on the edge, then it flickers on (.is-coming in build.css). */
   word(job) {
     const { el } = job.layer;
-    const cut = () => (el.style.clipPath = `inset(0 0 ${100 - job.h * 100}% 0)`);
+    const letters = [...el.children];
+    const curtain = document.createElement('div');
+    curtain.className = 'curtain';
+    curtain.innerHTML = '<i></i>'; // the hem, shorter and shorter on the way down
+    const slide = () => {
+      curtain.style.transform = `translateY(${job.h * 100}%)`;
+      curtain.firstChild.style.transform = `scaleY(${1 - job.h})`;
+    };
     job.ride = 0;
     job.begin = () => {
-      job.w = job.hop = 1;
-      cut();
+      job.hop = 1;
+      slide();
+      el.classList.add('is-coming');
+      el.append(curtain);
     };
     job.hand = () => corner(job.rect, job.ride, job.h);
-    job.finish = () => gsap.set([el, ...el.children], { clearProps: 'clipPath,opacity' });
-    // Never more than three flashes in a second: a big red word that flashes faster can trigger seizures.
+    job.finish = () => {
+      el.classList.remove('is-coming');
+      curtain.remove();
+      gsap.set([el, ...letters], { clearProps: 'opacity' });
+    };
+    // The light goes up and down in curves, never in jumps. And never more than three flashes in a second:
+    // a big red word that flashes faster can trigger seizures.
+    const light = (opacity, duration) => ({ opacity, duration, ease: 'sine.inOut' });
     return gsap
       .timeline()
-      .to(job, { h: 1, duration: 1.1, ease: 'sine.inOut', onUpdate: cut })
-      .to(job, { ride: 1, duration: 1.1, ease: 'sine.inOut' }, 0)
-      .to(job.box.el, { opacity: 0, duration: 0.15 })
-      .to(el, {
-        keyframes: [
-          { opacity: 0.12, duration: 0.05 },
-          { opacity: 1, duration: 0.04, delay: 0.06 },
-          { opacity: 0.35, duration: 0.03, delay: 0.16 },
-          { opacity: 1, duration: 0.03, delay: 0.05 },
-          { opacity: 0.08, duration: 0.05, delay: 0.3 },
-          { opacity: 1, duration: 0.05, delay: 0.12 },
-        ],
-        ease: 'none',
-      })
-      .to(shuffle([...el.children]).slice(0, 3), { opacity: 0.1, duration: 0.05, repeat: 1, repeatDelay: 0.12, yoyo: true }, '+=0.3');
+      .to(job, { w: 1, duration: 0.5, ease: 'power3.out' })
+      .to(job, { h: 1, duration: 1.4, ease: 'sine.inOut', onUpdate: slide }, 0.1)
+      .to(job, { ride: 1, duration: 1.5, ease: 'sine.inOut' }, 0)
+      .to(job.box.el, { opacity: 0, duration: 0.3, ease: 'sine.inOut' }, 1.4)
+      .call(job.leave, null, 1.5)
+      .to(el, { keyframes: [light(0.85, 0.14), light(0.4, 0.16), light(1, 0.16), light(0.6, 0.2), light(1, 0.45)] }, 1.35)
+      .to(shuffle(letters).slice(0, 3), { keyframes: [light(0.2, 0.18), light(1, 0.34)], stagger: 0.09 }, '-=0.15');
   },
 
   /** The line of the five steps, drawn from left to right. Each dot lights up as the agent passes. */

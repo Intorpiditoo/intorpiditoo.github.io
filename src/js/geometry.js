@@ -3,8 +3,8 @@
 const TOP_BAR = 72;
 const STATUS_BAR = 44; // --bar in build.css
 
-/** What is on screen. Read once per frame, before anything moves. */
-export const view = { x: 0, y: 0, width: 0, height: 0, atEnd: false };
+/** What is on screen. Read once per frame, before anything moves. `filming` comes from film.js. */
+export const view = { x: 0, y: 0, width: 0, height: 0, atEnd: false, filming: false };
 
 export function readView() {
   view.x = scrollX;
@@ -31,6 +31,12 @@ export function whereIs({ y, h }, margin = 0) {
   if (y + h < ceiling()) return 'above';
   if (y > floor() - margin && !view.atEnd) return 'below'; // at the end of the page nothing else can come up
   return 'here';
+}
+
+/** The element under a point of the page. In the film the shield covers everything: look below it. */
+export function under({ x, y }) {
+  const point = [x - view.x, y - view.y];
+  return view.filming ? document.elementsFromPoint(...point)[1] : document.elementFromPoint(...point);
 }
 
 export const mix = (a, b, p) => ({ x: a.x + (b.x - a.x) * p, y: a.y + (b.y - a.y) * p });

@@ -242,28 +242,24 @@ svg {
 .lang {
   justify-self: end;
   display: flex;
-  padding: 3px;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding-inline: 12px;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--page);
-}
-
-.lang button {
-  min-width: 42px;
-  height: 32px;
-  border-radius: 7px;
   font-size: 15px;
   font-weight: 600;
-  color: var(--muted);
 }
 
-.lang button:hover {
-  color: var(--text);
+.lang:hover {
+  border-color: var(--orange);
+  color: var(--orange);
 }
 
-.lang button[aria-pressed='true'] {
-  background: var(--text);
-  color: var(--page);
+.lang svg {
+  width: 17px;
 }
 
 /* ───────── Hero ───────── */
@@ -297,11 +293,11 @@ svg {
 }
 
 /* The empty space the font leaves beside the P and the O stays out of the row. */
-.hero__word span:first-child {
+.hero__word span:first-of-type {
   margin-left: -0.046em;
 }
 
-.hero__word span:last-child {
+.hero__word span:last-of-type {
   margin-right: -0.016em;
 }
 

@@ -15,8 +15,11 @@ export function initMotion() {
 
 let lenis;
 
-/** Straight to the top, without scrolling through the page. */
-export const jumpToTop = () => lenis.scrollTo(0, { immediate: true, force: true });
+/** Straight to a height of the page, without scrolling through it. */
+export const jumpTo = (y) => lenis.scrollTo(y, { immediate: true, force: true });
+
+/** How far the page can scroll. */
+export const pageEnd = () => lenis.limit;
 
 function smoothScroll() {
   lenis = new Lenis({ anchors: true });

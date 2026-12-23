@@ -28,7 +28,10 @@ for (const { el, key } of texts) en[key] ??= el.innerHTML;
 for (const { el, name, key } of attributes) en[key] ??= el.getAttribute(name);
 
 const dictionaries = { en, it };
+const button = document.querySelector('.lang');
 let current = 'en';
+
+const other = () => (current === 'en' ? 'it' : 'en');
 
 /** Text for a key in the current language. `t('projects.found', { n: 2 })` fills in {n}. */
 export function t(key, values = {}) {
@@ -43,8 +46,7 @@ function setLanguage(lang) {
   document.querySelector('meta[name="description"]').content = t('page.description');
   for (const { el, key } of texts) el.innerHTML = t(key);
   for (const { el, name, key } of attributes) el.setAttribute(name, t(key));
-  for (const button of document.querySelectorAll('[data-lang]'))
-    button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
+  button.lang = other(); // so screen readers say its name properly
   document.dispatchEvent(new Event('lang:change'));
 }
 
@@ -71,15 +73,13 @@ export function initLanguage() {
   const wanted = new URLSearchParams(location.search).get('lang') ?? memory.read();
   if (wanted !== current && Object.hasOwn(dictionaries, wanted)) setLanguage(wanted);
 
-  for (const button of document.querySelectorAll('[data-lang]'))
-    button.addEventListener('click', () => {
-      const { lang } = button.dataset;
-      setLanguage(lang);
-      memory.write(lang);
-      // Keep the address in step, so a copied link opens in the language on screen.
-      const url = new URL(location.href);
-      if (lang === 'en') url.searchParams.delete('lang');
-      else url.searchParams.set('lang', lang);
-      history.replaceState(null, '', url);
-    });
+  button.addEventListener('click', () => {
+    setLanguage(other());
+    memory.write(current);
+    // Keep the address in step, so a copied link opens in the language on screen.
+    const url = new URL(location.href);
+    if (current === 'en') url.searchParams.delete('lang');
+    else url.searchParams.set('lang', current);
+    history.replaceState(null, '', url);
+  });
 }

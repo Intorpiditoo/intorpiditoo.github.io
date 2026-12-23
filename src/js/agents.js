@@ -1,7 +1,7 @@
 // The cursors: how they look, how they move and where they wait. build.js gives them work.
 
 import { gsap } from 'gsap';
-import { distance, mix, stage, view } from './geometry.js';
+import { distance, mix, stage, under, view } from './geometry.js';
 
 const { clamp, random } = gsap.utils;
 
@@ -103,6 +103,7 @@ export function chooseSpots(time, places, mood) {
   const { left, right, top, bottom } = stage();
   const inside = ({ x, y }) => x >= left && x <= right && y >= top && y <= bottom;
   const reach = 60 + 120 / places.length; // the fewer the places, the wider the crowd around them
+  let choosing = 0;
 
   for (const agent of agents) {
     if (agent.place) continue;
@@ -111,6 +112,7 @@ export function chooseSpots(time, places, mood) {
       agent.until = Math.min(agent.until, time + random(0, 0.5)); // not all together
     }
     if (agent.spot && inside(agent.spot) && time < agent.until) continue;
+    if (++choosing > 3) break; // looking under every spot takes time: the others choose in the next frames
 
     let best = -Infinity;
     for (let i = 0; i < 12; i++) {
@@ -119,7 +121,8 @@ export function chooseSpots(time, places, mood) {
       spot.y = clamp(top, bottom, spot.y);
       // The best spot has room around it and covers nothing to read. An empty surface is almost free.
       const room = Math.min(120, ...agents.map((other) => (other === agent || !other.spot ? 120 : distance(other.spot, spot))));
-      const covers = document.elementFromPoint(spot.x - view.x + 12, spot.y - view.y + 14)?.closest('.is-built');
+      if (room <= best) continue;
+      const covers = under({ x: spot.x + 12, y: spot.y + 14 })?.closest('.is-built');
       const score = room - (!covers ? 0 : covers.dataset.build === 'box' ? 30 : 200);
       if (score > best) {
         best = score;

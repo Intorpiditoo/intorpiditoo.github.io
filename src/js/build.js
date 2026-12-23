@@ -12,7 +12,7 @@ import { addAgents, agents, chooseSpots, flight, initAgents, moveAgents, nearest
 import { fills } from './fills.js';
 import { ceiling, corner, distance, floor, measure, mix, readView, tiltOf, view, whereIs } from './geometry.js';
 import { t } from './i18n.js';
-import { calm, jumpToTop } from './motion.js';
+import { calm, jumpTo } from './motion.js';
 
 const FIRST = 18; // agents at the start
 const MORE = 2; // joining when a section starts
@@ -43,10 +43,7 @@ export async function initBuild() {
   initAgents();
   layers = findLayers();
 
-  bar.querySelector('button').addEventListener('click', () => {
-    jumpToTop();
-    begin();
-  });
+  bar.querySelector('button').addEventListener('click', replay);
   document.addEventListener('lang:change', showStatus);
   document.addEventListener('focusin', showFocused);
 
@@ -54,6 +51,23 @@ export async function initBuild() {
   await rehearse();
   document.documentElement.classList.replace('js', 'with-agents');
   begin();
+}
+
+/** The whole page again, from an empty screen. */
+export function replay() {
+  jumpTo(0);
+  begin();
+}
+
+/** What the agents are doing. The film goes slower or faster after this. */
+export function activity() {
+  if (!total) return 'hero'; // about to start
+  if (built === total) return bar.classList.contains('has-agent') ? 'done' : 'finale';
+  if ([...jobs].some(({ layer }) => layer.kind === 'handle')) return 'slider';
+  // In a low window the last pieces of the hero are below the screen: only then it is left unfinished.
+  const inHero = layers.filter(({ part }) => part === parts[0]);
+  if (inHero.some((layer) => layer.state === 'busy' || (ready(layer) && locate(layer) !== 'below'))) return 'hero';
+  return jobs.size ? 'building' : 'waiting';
 }
 
 /** With the keyboard you can reach something not built yet: it shows up at once. */
@@ -73,18 +87,28 @@ function fontsReady() {
 }
 
 /**
- * The first time Chrome draws the app screens it stops for a moment, to prepare the graphics card.
+ * The first time Chrome draws the big word and the app screens it stops for a moment, to prepare the graphics card.
  * Here it draws them once, invisible, while the page is still empty: after that the build runs smoothly.
+ * The film tries the slider too. For a visitor it is not worth the longer wait at the start.
  */
 async function rehearse() {
   const rehearsal = overlay('rehearsal');
   rehearsal.inert = true;
-  for (const screen of document.querySelectorAll('.screen')) {
-    const copy = screen.cloneNode(true);
-    copy.style.width = `${screen.offsetWidth}px`;
+  const pieces = view.filming ? '.hero__word, .card .screen, .compare__stage' : '.hero__word, .screen';
+  for (const el of document.querySelectorAll(pieces)) {
+    const copy = el.cloneNode(true);
+    copy.style.width = `${el.offsetWidth}px`;
     rehearsal.append(copy);
   }
-  for (let i = 0; i < 4; i++) await new Promise(requestAnimationFrame);
+  rehearsal.firstChild.classList.add('is-coming');
+  const slider = rehearsal.querySelector('.compare__stage');
+  const nextFrame = () => new Promise(requestAnimationFrame);
+  // It opens a bit more at each frame: its edge has to cross the logo, the icons and the products.
+  for (const at of [2.4, 12, 52]) {
+    await nextFrame();
+    slider?.style.setProperty('--at', at);
+  }
+  await nextFrame();
   rehearsal.remove();
 }
 
@@ -179,11 +203,33 @@ function placesToWait(time) {
     const rects = layers
       .filter(({ state, el }) => state === 'waiting' && el.checkVisibility())
       .map((layer) => measure(layer.el, layer))
-      .filter((rect) => whereIs(rect, 40) === 'here');
+      .filter((rect) => whereIs(rect, some(rect)) === 'here');
     missing = { rects, until: time + 0.4 };
   }
   return [missing.rects, missing.rects.length ? 'missing' : 'nothing'];
 }
+
+/** A layer is on screen when 40 pixels of it show above the status bar, or all of it if it is smaller. */
+const some = ({ h }) => Math.min(h, 40);
+
+/** How much of a layer must show before its turn comes. */
+function enough({ kind, part, rect }) {
+  if (!view.filming || part === parts[0]) return some(rect);
+  // In the film the page keeps moving: a piece waits until a good part of it shows, and the slider until all of it does.
+  // The page still moves about 70 pixels before the slider starts to open.
+  const room = floor() - ceiling();
+  return kind === 'handle' ? Math.min(rect.h, room - 70) : clamp(60, room * 0.45, rect.h * 0.6);
+}
+
+/** Where a layer is now: 'here' when its turn can come. */
+function locate(layer) {
+  layer.rect = measure(layer.el, layer);
+  return layer.fixed ? 'here' : whereIs(layer.rect, enough(layer));
+}
+
+/** Its section has started, and what it sits on or waits for is there. */
+const ready = ({ state, part, parent, after }) =>
+  state === 'waiting' && started.has(part) && (!parent || parent.shown) && (!after || after.state === 'done');
 
 /** Gives the next layer to the nearest free agent. */
 function hire(time) {
@@ -193,18 +239,12 @@ function hire(time) {
   const here = [];
   let passed = false;
   for (const layer of layers) {
-    const ready =
-      layer.state === 'waiting' &&
-      started.has(layer.part) &&
-      (!layer.parent || layer.parent.shown) &&
-      (!layer.after || layer.after.state === 'done');
-    if (!ready) continue;
+    if (!ready(layer)) continue;
     if (!layer.el.checkVisibility()) {
       complete(layer);
       continue;
     }
-    layer.rect = measure(layer.el, layer);
-    const where = layer.fixed ? 'here' : whereIs(layer.rect, 40);
+    const where = locate(layer);
     if (where === 'here') here.push(layer);
     // Already scrolled past: it completes on its own, one at a time, and the agents stay on screen.
     if (where === 'above' && !passed) {
@@ -214,10 +254,13 @@ function hire(time) {
     // Still below: it waits for the visitor, so nobody misses it.
   }
 
-  // The biggest first, then down to the details.
-  const [next] = here.sort((a, b) => b.rect.w * b.rect.h - a.rect.w * a.rect.h);
+  // The biggest first, then down to the details. In the film, before all, what is about to leave the screen.
+  const leaving = ({ rect, part }) => view.filming && part !== parts[0] && rect.y < ceiling() + 160;
+  const [next] = here.sort((a, b) => leaving(b) - leaving(a) || b.rect.w * b.rect.h - a.rect.w * a.rect.h);
+  if (!next) return;
   const free = agents.filter((agent) => !agent.place).length;
-  if (!next || free < (next.big ? 3 : 4)) return; // some agents always stay free to help with the big ones
+  const spare = leaving(next) ? 1 : 4; // some agents always stay free to help with the big ones
+  if (free < (next.big ? 3 : spare)) return;
   start(next, next.big ? (free > 5 ? 4 : 3) : 1);
 }
 
@@ -226,14 +269,16 @@ function start(layer, hands) {
   const [lead, ...helpers] = team;
   // GSAP moves these numbers from 0 to 1, frame() turns them into positions.
   const job = { layer, team, rect: layer.rect, box: createBox(layer), fly: 0, join: 0, w: 0, h: 0, hop: 0 };
+  job.leave = () => dismiss(job); // for a fill that goes on alone
   layer.state = 'busy';
   layer.job = job;
   jobs.add(job);
 
-  // Where the box goes on behind one of the two bars, the agents stop at the edge.
-  const visible = (point) => {
-    const bottom = job.rect.y + job.rect.h > floor() - 8 ? floor() - 32 : Infinity;
-    return layer.fixed ? point : { ...point, y: clamp(ceiling(), bottom, point.y) };
+  // Where the box goes on behind one of the two bars, or up to the side like the footer, the agents stay in sight.
+  const visible = ({ x, y }) => {
+    if (layer.fixed) return { x, y };
+    const hidden = clamp(0, 24, job.rect.y + job.rect.h - floor() + 8);
+    return { x: Math.min(x, view.x + view.width - 20), y: clamp(ceiling(), floor() - 8 - hidden, y) };
   };
   const route = flight(lead, () => visible(corner(job.rect, job.w, job.h)));
   lead.place = () => {
@@ -276,8 +321,14 @@ function stop(job) {
   job.timeline.kill();
   job.finish?.();
   job.box.el.remove();
-  job.team.forEach(release);
+  dismiss(job);
   jobs.delete(job);
+}
+
+/** The agents are free for other work. */
+function dismiss(job) {
+  job.team.forEach(release);
+  job.team = [];
 }
 
 /** Ends a layer, also when it was cut short or never started. */

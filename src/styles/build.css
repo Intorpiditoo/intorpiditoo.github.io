@@ -58,7 +58,40 @@ body {
   z-index: 11;
 }
 
-/* The app screens, drawn once and never seen: see rehearse() in build.js. */
+/* The film (film.js): it covers the page, so the pointer disappears and nothing lights up as the page goes by. */
+.shield {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  cursor: none;
+}
+
+/* PORTFOLIO on its way down is a sign still switched off. fills.js slides a curtain off it, with a soft hem on top.
+   Only positions and opacity change, so it stays smooth on slow computers too. */
+.hero__word.is-coming {
+  opacity: 0.32;
+  will-change: opacity;
+}
+
+.curtain,
+.curtain i {
+  position: absolute;
+  will-change: transform;
+}
+
+.curtain {
+  inset: 0;
+  background: var(--page);
+}
+
+.curtain i {
+  inset: auto 0 100%;
+  height: 60px;
+  background: linear-gradient(to top, var(--page), transparent);
+  transform-origin: 0 100%;
+}
+
+/* The big word and the app screens, drawn once and never seen: see rehearse() in build.js. */
 .overlay--rehearsal {
   position: fixed;
   display: flex;
@@ -319,11 +352,13 @@ body {
 
 /* On paper there is no build: everything is there. */
 @media print {
+  .with-agents [data-build],
   .with-agents [data-build]:not(.is-built) {
     opacity: 1 !important;
   }
 
   .overlay,
+  .curtain,
   .status {
     display: none;
   }
