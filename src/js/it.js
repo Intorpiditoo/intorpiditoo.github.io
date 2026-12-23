@@ -1,7 +1,7 @@
 // Italian texts. The keys match the data-i18n attributes in index.html, where the English lives.
 
 export default {
-  'page.title': 'Fede · Full stack developer & agenti AI',
+  'page.title': 'Federico · Portfolio',
   'page.description':
     'Portfolio di Fede, full stack developer. App, siti, API e agenti AI che tolgono di mezzo i compiti ripetitivi.',
 
