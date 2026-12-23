@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fede · Full stack developer &amp; AI agents</title>
+    <meta name="description" content="Portfolio of Fede, full stack developer. Apps, websites, APIs and AI agents that take repeated tasks off people's hands." />
+    <meta name="theme-color" content="#0E0E10" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2" />
+    <link rel="stylesheet" href="/src/styles/site.css" />
+    <link rel="stylesheet" href="/src/styles/screens.css" />
+    <!-- Hides the hero until its entrance starts. The CSS shows it anyway if the script never runs. -->
+    <script>document.documentElement.classList.add('js')</script>
+  </head>
+
+  <!--
+    Texts: English lives here, Italian lives in src/js/it.js under the same data-i18n key.
+    data-i18n-attr translates attributes, written as "attribute:key; attribute:key".
+  -->
+  <body>
+    <a class="skip" href="#projects" data-i18n="nav.skip">Skip to projects</a>
+
+    <header class="nav">
+      <a class="nav__logo" href="#top">Fede<span class="dot">.</span></a>
+      <nav aria-label="Sections" data-i18n-attr="aria-label:nav.label">
+        <ul class="nav__links">
+          <li><a href="#projects"><b>01</b> <span data-i18n="nav.projects">Projects</span></a></li>
+          <li><a href="#about"><b>02</b> <span data-i18n="nav.about">About</span></a></li>
+          <li><a href="#journey"><b>03</b> <span data-i18n="nav.journey">Journey</span></a></li>
+          <li><a href="#contact"><b>04</b> <span data-i18n="nav.contact">Contact</span></a></li>
+        </ul>
+      </nav>
+      <div class="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.language">
+        <button type="button" data-lang="en" lang="en" aria-label="EN, English" aria-pressed="true">EN</button>
+        <button type="button" data-lang="it" lang="it" aria-label="IT, Italiano" aria-pressed="false">IT</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- ───────── Hero ───────── -->
+      <section class="hero" id="top">
+        <p class="hero__word" aria-hidden="true"><span>P</span><span>O</span><span>R</span><span>T</span><span>F</span><span>O</span><span>L</span><span>I</span><span>O</span></p>
+
+        <img class="hero__me" src="/src/assets/me.webp" width="1200" height="1599" fetchpriority="high" alt="Portrait of Fede, dark curly hair, lit in red from one side" data-i18n-attr="alt:hero.portrait" />
+
+        <div class="hero__left">
+          <h1>
+            <span class="hero__hi" data-i18n="hero.hi">Hi, I'm</span>
+            <span class="hero__name">Fede<span class="dot">.</span></span>
+          </h1>
+          <p class="hero__role" data-i18n="hero.role">Full stack developer &amp; AI agents</p>
+          <p class="hero__intro" data-i18n="hero.intro">In the morning I handle orders and stock.<br />Then I build software that saves that time.</p>
+          <a class="button" href="#projects">
+            <span data-i18n="hero.cta">See projects</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+          </a>
+        </div>
+
+        <div class="hero__right">
+          <p class="hero__line" data-i18n="hero.line">Every repeated task.<br />One agent.</p>
+          <ul class="numbers">
+            <li><b>2</b> <span data-i18n="hero.n1">years studying</span></li>
+            <li><b>5</b> <span data-i18n="hero.n2">projects shipped</span></li>
+            <li><b>5</b> <span data-i18n="hero.n3">agents running today</span> <i class="pulse" aria-hidden="true"></i></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ───────── 01 Projects ───────── -->
+      <section class="section projects" id="projects">
+        <header class="projects__head">
+          <h2 class="title"><small>01</small><span class="line"><span data-i18n="projects.title">Projects</span></span></h2>
+
+          <div class="projects__tools">
+            <div class="tabs" role="group" aria-label="Filter projects" data-i18n-attr="aria-label:projects.filter">
+              <button type="button" data-filter="all" aria-pressed="true"><span data-i18n="projects.all">All</span> <sup>3</sup></button>
+              <button type="button" data-filter="app" aria-pressed="false"><span data-i18n="projects.apps">Apps</span> <sup>1</sup></button>
+              <button type="button" data-filter="site" aria-pressed="false"><span data-i18n="projects.sites">Websites</span> <sup>1</sup></button>
+              <button type="button" data-filter="backend" aria-pressed="false"><span data-i18n="projects.backend">Backend</span> <sup>1</sup></button>
+            </div>
+            <label class="search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.300-4.300" /></svg>
+              <span class="sr" data-i18n="projects.searchLabel">Search projects</span>
+              <input type="search" placeholder="Search, e.g. Docker" autocomplete="off" spellcheck="false" data-i18n-attr="placeholder:projects.search" />
+            </label>
+          </div>
+        </header>
+
+        <div class="cards">
+          <article class="card" data-type="app" data-keywords="app pos till cassa offline indexeddb vite christmas natale">
+            <div class="screen" data-screen="pos"></div>
+            <div class="card__body">
+              <h3>POS Mercatino</h3>
+              <p data-i18n="projects.pos">A till for a Christmas market: cash with change, receipts, and it keeps working offline.</p>
+              <ul class="tags"><li>React</li><li>TypeScript</li><li>PWA</li><li data-i18n="projects.posTests">110 tests</li></ul>
+              <p class="card__links">
+                <a href="https://intorpiditoo.github.io/pos-mercatino/" target="_blank" rel="noopener"><span data-i18n="projects.demo">Live demo</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+                <a href="https://github.com/Intorpiditoo/pos-mercatino" target="_blank" rel="noopener"><span data-i18n="projects.code">Code</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+              </p>
+            </div>
+          </article>
+
+          <article class="card" data-type="site" data-keywords="website sito web officina workshop frontend typescript form modulo cms">
+            <div class="screen" data-screen="site"></div>
+            <div class="card__body">
+              <h3>Tornerie Valbrenta</h3>
+              <p data-i18n="projects.site">A workshop website that takes quote requests with technical drawings. Final project of my ITS Frontend course.</p>
+              <ul class="tags"><li>Astro</li><li>Node.js</li><li>Decap CMS</li><li data-i18n="projects.siteTests">29 tests</li></ul>
+              <p class="card__links">
+                <a href="https://github.com/Intorpiditoo/tornerie-valbrenta" target="_blank" rel="noopener"><span data-i18n="projects.code">Code</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+              </p>
+            </div>
+          </article>
+
+          <article class="card" data-type="backend" data-keywords="api rest backend devops ci cd pipeline typescript sqlite jwt login database">
+            <div class="screen" data-screen="api"></div>
+            <div class="card__body">
+              <h3>Zoo API</h3>
+              <p data-i18n="projects.api">A REST API with login. One push builds it, ships it and checks that it answers.</p>
+              <ul class="tags"><li>Express</li><li>Prisma</li><li>Docker</li><li>CI/CD</li></ul>
+              <p class="card__links">
+                <a href="https://github.com/Intorpiditoo/zoo-backend" target="_blank" rel="noopener"><span data-i18n="projects.code">Code</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+              </p>
+            </div>
+          </article>
+
+          <p class="cards__empty" hidden>
+            <span data-i18n="projects.empty">No project matches.</span>
+            <button type="button" class="link" data-reset data-i18n="projects.reset">Show all</button>
+          </p>
+        </div>
+        <p class="sr" role="status" data-results></p>
+      </section>
+
+      <!-- ───────── From draft to live ───────── -->
+      <section class="section compare" id="draft">
+        <div class="compare__text">
+          <h2 class="title title--stack">
+            <span class="line"><span data-i18n="draft.l1">From</span></span>
+            <span class="line"><span data-i18n="draft.l2">draft.</span></span>
+            <span class="line"><span data-i18n="draft.l3">To</span></span>
+            <span class="line"><span data-i18n="draft.l4">live.</span></span>
+          </h2>
+          <p data-i18n="draft.text">Every app starts as grey boxes. Drag the handle to finish this one.</p>
+        </div>
+
+        <div class="compare__stage">
+          <div class="screen compare__live" data-screen="pos-full" inert></div>
+          <div class="screen compare__draft is-draft" data-screen="pos-full" inert></div>
+          <span class="compare__tag compare__tag--live" data-i18n="draft.live">Live</span>
+          <span class="compare__tag compare__tag--draft" data-i18n="draft.draft">Draft</span>
+          <div class="compare__handle" role="slider" tabindex="0" aria-label="How much of the app is finished" data-i18n-attr="aria-label:draft.handle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="58">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" /></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────── 02 About ───────── -->
+      <section class="section about" id="about">
+        <div class="about__bio">
+          <h2 class="title"><small>02</small><span class="line"><span data-i18n="about.title">About</span></span></h2>
+          <p data-i18n="about.bio">I'm in my second year at ITS Smart Academy. I have spent more than five years at a footwear chemicals company, first full-time, now part-time: orders, delivery notes, stock. I know what doing the same thing every day feels like, so I build software and agents that take it off people's hands.</p>
+        </div>
+
+        <div class="about__steps">
+          <h3 class="title title--small">
+            <span class="line"><span data-i18n="about.s1">From idea</span></span>
+            <span class="line"><span data-i18n="about.s2">to live</span></span>
+          </h3>
+          <ol class="steps">
+            <li><b data-i18n="about.step1">Listen</b><span data-i18n="about.step1b">I watch how the job gets done today.</span></li>
+            <li><b data-i18n="about.step2">Brief</b><span data-i18n="about.step2b">One page: what it does and for whom.</span></li>
+            <li><b data-i18n="about.step3">Draft</b><span data-i18n="about.step3b">Grey boxes first, colour later.</span></li>
+            <li><b data-i18n="about.step4">Build</b><span data-i18n="about.step4b">Small pieces, each one tested.</span></li>
+            <li><b data-i18n="about.step5">Ship</b><span data-i18n="about.step5b">Push, deploy, check that it answers.</span></li>
+          </ol>
+        </div>
+
+        <figure class="quote">
+          <blockquote data-i18n="about.quote">A precise brief cuts errors more than any model.</blockquote>
+          <figcaption data-i18n="about.quoteBy">What I learned giving one brief to four AI tools.</figcaption>
+        </figure>
+      </section>
+
+      <!-- ───────── 03 Journey ───────── -->
+      <section class="section journey" id="journey">
+        <h2 class="title"><small>03</small><span class="line"><span data-i18n="journey.title">Journey</span></span></h2>
+
+        <div class="jobs">
+          <details class="job" name="journey" open>
+            <summary><span class="job__when" data-i18n="journey.when1">2025 – 2027</span><span class="job__what" data-i18n="journey.what1">Full Stack Developer course</span><span class="job__where">ITS Smart Academy</span></summary>
+            <p data-i18n="journey.text1">Second year. Front end, back end, databases, DevOps, mobile and AI. I take every project from start to finish on my own.</p>
+          </details>
+          <details class="job" name="journey">
+            <summary><span class="job__when" data-i18n="journey.when2">5+ years, today</span><span class="job__what" data-i18n="journey.what2">Accounting and warehouse</span><span class="job__where">F.L.O.G. S.R.L.</span></summary>
+            <p data-i18n="journey.text2">Full-time until I started ITS, then part-time, every morning. Orders, delivery notes and stock at a footwear chemicals company. Now I'm building its website too.</p>
+          </details>
+          <details class="job" name="journey">
+            <summary><span class="job__when" data-i18n="journey.when3">Nov 2026</span><span class="job__what" data-i18n="journey.what3">PassLock, one brief for four AIs</span><span class="job__where" data-i18n="journey.where3">AI exam</span></summary>
+            <p data-i18n="journey.text3">I gave the same brief to four AI tools, compared the results and refined the best one: a password manager demo that encrypts in the browser.</p>
+          </details>
+          <details class="job" name="journey">
+            <summary><span class="job__when" data-i18n="journey.when4">Jun – Jul 2026</span><span class="job__what" data-i18n="journey.what4">Zoo API, from code to production</span><span class="job__where" data-i18n="journey.where4">Backend and DevOps</span></summary>
+            <p data-i18n="journey.text4">63 commits. From JavaScript to TypeScript, then Docker and a pipeline with separate staging and production.</p>
+          </details>
+          <details class="job" name="journey">
+            <summary><span class="job__when" data-i18n="journey.when5">Apr – May 2026</span><span class="job__what" data-i18n="journey.what5">Weather, a phone app</span><span class="job__where" data-i18n="journey.where5">Mobile</span></summary>
+            <p data-i18n="journey.text5">Built with Ionic and React. It reads the phone's position, searches any city and keeps the API key out of the code.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- ───────── 04 Contact ───────── -->
+      <section class="section contact" id="contact">
+        <div class="contact__main">
+          <h2 class="title"><small>04</small><span class="line"><span data-i18n="contact.title">Contact</span></span></h2>
+          <p class="contact__text" data-i18n="contact.text">Got a task that repeats every day? Tell me about it.</p>
+          <ul class="rows">
+            <li><a href="https://github.com/Intorpiditoo" target="_blank" rel="noopener"><span>GitHub</span><b>Intorpiditoo</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a></li>
+            <li><a href="https://t.me/Intorpiditoo" target="_blank" rel="noopener"><span>Telegram</span><b>@Intorpiditoo</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a></li>
+            <li><a href="https://www.instagram.com/Intorpiditoo/" target="_blank" rel="noopener"><span>Instagram</span><b>@Intorpiditoo</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a></li>
+            <li><a href="https://discord.com/users/277847789118029824" target="_blank" rel="noopener"><span>Discord</span><b>Intorpidito</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a></li>
+          </ul>
+        </div>
+
+        <aside class="replay" aria-label="How this page was built" data-i18n-attr="aria-label:replay.label">
+          <div class="replay__stage" aria-hidden="true">
+            <div class="mini">
+              <span class="mini__nav"></span>
+              <span class="mini__word"><i>P</i><i>O</i><i>R</i><i>T</i><i>F</i><i>O</i><i>L</i><i>I</i><i>O</i></span>
+              <span class="mini__photo"><img src="/src/assets/me.webp" alt="" loading="lazy" /></span>
+              <span class="mini__left"><b>Fede<span class="dot">.</span></b><em></em><em></em><u></u></span>
+              <span class="mini__right"><b>2</b><b>5</b><b>5</b></span>
+              <span class="mini__box mini__box--nav"></span>
+              <span class="mini__box mini__box--word"></span>
+              <span class="mini__box mini__box--photo"></span>
+              <span class="mini__box mini__box--left"></span>
+              <span class="mini__box mini__box--right"></span>
+            </div>
+          </div>
+          <div class="replay__foot">
+            <div>
+              <h3 data-i18n="replay.title">Built live.</h3>
+              <p class="replay__step" data-i18n="replay.done">This page, from empty screen to online.</p>
+            </div>
+            <button type="button" class="replay__button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.700L3 8M3 3v5h5" /></svg>
+              <span data-i18n="replay.button">Replay</span>
+            </button>
+          </div>
+          <div class="replay__bar" aria-hidden="true"><i></i></div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© 2026 Fede</p>
+      <p data-i18n="footer.made">Built with Vite, GSAP and Lenis.</p>
+      <a class="link" href="#top" data-i18n="footer.top">Back to top</a>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

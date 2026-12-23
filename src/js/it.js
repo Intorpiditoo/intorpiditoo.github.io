@@ -1,0 +1,113 @@
+// Italian texts. The keys match the data-i18n attributes in index.html, where the English lives.
+
+export default {
+  'page.title': 'Fede · Full stack developer & agenti AI',
+  'page.description':
+    'Portfolio di Fede, full stack developer. App, siti, API e agenti AI che tolgono di mezzo i compiti ripetitivi.',
+
+  'nav.skip': 'Vai ai progetti',
+  'nav.label': 'Sezioni',
+  'nav.language': 'Lingua',
+  'nav.projects': 'Progetti',
+  'nav.about': 'Chi sono',
+  'nav.journey': 'Percorso',
+  'nav.contact': 'Contatti',
+
+  'hero.portrait': 'Ritratto di Fede, capelli scuri e ricci, illuminato di rosso da un lato',
+  'hero.hi': 'Ciao, sono',
+  'hero.role': 'Full stack developer &amp; agenti AI',
+  'hero.intro': 'La mattina seguo ordini e magazzino.<br>Poi creo software che fa risparmiare tempo.',
+  'hero.cta': 'Vedi i progetti',
+  'hero.line': 'Ogni compito ripetuto.<br>Un agente.',
+  'hero.n1': 'anni di studio',
+  'hero.n2': 'progetti pubblicati',
+  'hero.n3': 'agenti attivi oggi',
+
+  'projects.title': 'Progetti',
+  'projects.filter': 'Filtra i progetti',
+  'projects.all': 'Tutti',
+  'projects.apps': 'App',
+  'projects.sites': 'Siti',
+  'projects.backend': 'Backend',
+  'projects.searchLabel': 'Cerca nei progetti',
+  'projects.search': 'Cerca, es. Docker',
+  'projects.pos': 'La cassa di un mercatino di Natale: contanti con il resto, ricevute, e funziona anche offline.',
+  'projects.posTests': '110 test',
+  'projects.site':
+    'Il sito di un’officina: chiedi un preventivo allegando il disegno. Progetto finale del corso di Frontend dell’ITS.',
+  'projects.siteTests': '29 test',
+  'projects.api': 'Una API REST con login. Un push la costruisce, la pubblica e controlla che risponda.',
+  'projects.demo': 'Prova la demo',
+  'projects.code': 'Codice',
+  'projects.empty': 'Nessun progetto trovato.',
+  'projects.reset': 'Mostra tutti',
+  'projects.found': 'Progetti trovati: {n}',
+
+  'draft.l1': 'Da',
+  'draft.l2': 'bozza.',
+  'draft.l3': 'A',
+  'draft.l4': 'online.',
+  'draft.text': 'Ogni app nasce da riquadri grigi. Trascina il cursore e finisci questa.',
+  'draft.live': 'Online',
+  'draft.draft': 'Bozza',
+  'draft.handle': 'Quanta parte dell’app è finita',
+
+  'about.title': 'Chi sono',
+  'about.bio':
+    'Frequento il secondo anno all’ITS Smart Academy. Da oltre cinque anni lavoro in un’azienda di prodotti chimici per calzature, prima full-time, ora part-time: ordini, bolle, magazzino. So cosa vuol dire rifare ogni giorno le stesse cose, quindi costruisco software e agenti che le tolgono di mezzo.',
+  'about.s1': 'Dall’idea',
+  'about.s2': 'al lancio',
+  'about.step1': 'Ascolto',
+  'about.step1b': 'Guardo come si fa il lavoro oggi.',
+  'about.step2': 'Specifica',
+  'about.step2b': 'Una pagina: cosa fa e per chi.',
+  'about.step3': 'Bozza',
+  'about.step3b': 'Prima i riquadri grigi, poi i colori.',
+  'about.step4': 'Sviluppo',
+  'about.step4b': 'Pezzi piccoli, ognuno testato.',
+  'about.step5': 'Online',
+  'about.step5b': 'Pubblico e controllo che risponda.',
+  'about.quote': 'Una specifica precisa riduce gli errori più di qualsiasi modello.',
+  'about.quoteBy': 'Quello che ho imparato dando la stessa specifica a quattro strumenti AI.',
+
+  'journey.title': 'Percorso',
+  'journey.when1': '2025 – 2027',
+  'journey.what1': 'Corso Full Stack Developer',
+  'journey.text1':
+    'Secondo anno. Frontend, backend, basi di dati, DevOps, mobile e AI. Ogni progetto lo seguo io, dall’inizio alla fine.',
+  'journey.when2': 'Da oltre 5 anni',
+  'journey.what2': 'Contabilità e magazzino',
+  'journey.text2':
+    'Full-time fino all’inizio dell’ITS, poi part-time, ogni mattina. Ordini, documenti di trasporto e magazzino in un’azienda di prodotti chimici per calzature. Ora sto costruendo anche il suo sito.',
+  'journey.when3': 'Nov 2026',
+  'journey.what3': 'PassLock, una specifica per quattro AI',
+  'journey.where3': 'Esame di AI',
+  'journey.text3':
+    'Ho dato la stessa specifica a quattro strumenti AI, confrontato i risultati e rifinito il migliore: un password manager dimostrativo che cifra nel browser.',
+  'journey.when4': 'Giu – Lug 2026',
+  'journey.what4': 'Zoo API, dal codice alla produzione',
+  'journey.where4': 'Backend e DevOps',
+  'journey.text4':
+    '63 commit. Da JavaScript a TypeScript, poi Docker e una pipeline con staging e produzione separati.',
+  'journey.when5': 'Apr – Mag 2026',
+  'journey.what5': 'Weather, un’app per telefono',
+  'journey.where5': 'Mobile',
+  'journey.text5':
+    'Fatta con Ionic e React. Legge la posizione del telefono, cerca qualsiasi città e tiene la chiave API fuori dal codice.',
+
+  'contact.title': 'Contatti',
+  'contact.text': 'Hai un compito che si ripete ogni giorno? Raccontamelo.',
+
+  'replay.label': 'Come è stata costruita questa pagina',
+  'replay.title': 'Costruito dal vivo.',
+  'replay.done': 'Questa pagina, da schermo vuoto a online.',
+  'replay.button': 'Rivedi',
+  'replay.step1': 'Schermo vuoto',
+  'replay.step2': 'Riquadri grigi',
+  'replay.step3': 'Foto ritagliata',
+  'replay.step4': 'Rosso e arancione',
+  'replay.step5': 'Online',
+
+  'footer.made': 'Fatto con Vite, GSAP e Lenis.',
+  'footer.top': 'Torna su',
+};

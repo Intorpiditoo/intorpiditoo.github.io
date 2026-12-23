@@ -1,0 +1,925 @@
+/* The small app screens. Every size is in em and the em follows the screen's width,
+   so the same markup works in a card and in the big slider. */
+
+.screen {
+  container-type: inline-size;
+  aspect-ratio: 1.5;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #f1f2f3;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.22;
+}
+
+.screen svg {
+  display: block;
+}
+
+.screen button:focus-visible {
+  outline-offset: 1px;
+}
+
+/* ───────── POS Mercatino ───────── */
+
+.till {
+  --green: #007a5a;
+  --ink: #1a1c1d;
+  --soft: #5c5f62;
+  --edge: #e1e3e5;
+  --art-w: #fff;
+
+  display: grid;
+  height: 100%;
+  background: #f1f2f3;
+  color: var(--ink);
+}
+
+.till--full {
+  grid-template-columns: 6.4em minmax(0, 1fr) 24em;
+  font-size: calc(100cqw / 80);
+}
+
+.till--card {
+  grid-template-columns: minmax(0, 1fr) 14em;
+  font-size: calc(100cqw / 40);
+}
+
+.till .icon {
+  width: 1.4em;
+  height: 1.4em;
+}
+
+.till__logo {
+  width: 3em;
+  height: 3em;
+  stroke: none;
+}
+
+.till__rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.9em 0.5em;
+  background: #fff;
+  border-right: 1px solid var(--edge);
+}
+
+.till__rail .till__logo {
+  margin-bottom: 0.7em;
+}
+
+.till__tab {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.35em;
+  width: 100%;
+  height: 4.2em;
+  border-radius: 0.5em;
+  font-weight: 600;
+  color: var(--soft);
+}
+
+.till__tab .t {
+  font-size: 0.78em;
+}
+
+.till__tab.is-on {
+  background: #e6f2ee;
+  color: var(--green);
+}
+
+.till__shop {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
+  min-width: 0;
+  padding: 0.85em 1.1em 0;
+}
+
+.till__head {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  height: 3em;
+}
+
+.till__head strong {
+  margin-right: 0.4em;
+  font-size: 1.32em;
+  white-space: nowrap;
+}
+
+.pill {
+  padding: 0.35em 0.75em;
+  border-radius: 9em;
+  background: #dcdee0;
+  font-size: 0.8em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pill--demo {
+  background: #fff3da;
+  color: #7a4a00;
+}
+
+.till__search {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  flex: 1;
+  max-width: 17.5em;
+  height: 100%;
+  margin-left: auto;
+  padding-inline: 0.8em;
+  border: 1px solid #8c9196;
+  border-radius: 0.5em;
+  background: #fff;
+  color: var(--soft);
+}
+
+.till__chips {
+  display: flex;
+  gap: 0.5em;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  height: 2.75em;
+  padding-inline: 1em;
+  border: 1px solid var(--edge);
+  border-radius: 9em;
+  background: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chip i {
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 50%;
+}
+
+.chip.is-on {
+  background: var(--ink);
+  color: #fff;
+}
+
+.till__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75em;
+}
+
+.till--card .till__grid {
+  flex: 1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6em;
+}
+
+.till--card .tile {
+  height: auto;
+}
+
+.till--card .till__shop {
+  gap: 0.5em;
+  padding: 0.6em 0.8em 0.8em;
+}
+
+.till--card .till__logo {
+  width: 2.2em;
+  height: 2.2em;
+}
+
+.tile {
+  --art-k: color-mix(in srgb, var(--art-c) 42%, #12100e);
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: start;
+  gap: 0.44em;
+  height: 9.65em;
+  padding: 0.75em;
+  border-radius: 0.75em;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(26 28 29 / 10%);
+  text-align: left;
+  color: var(--ink);
+  transition: scale 0.15s;
+}
+
+.tile:active {
+  scale: 0.96;
+}
+
+.till--card .tile:not(.is-in):hover {
+  box-shadow: 0 2px 10px rgb(26 28 29 / 18%);
+}
+
+.tile.is-in {
+  box-shadow: inset 0 0 0 0.13em var(--green);
+}
+
+.tile__art {
+  width: 3.4em;
+  height: 3.4em;
+  padding: 0.3em;
+  border-radius: 0.5em;
+  background: color-mix(in srgb, var(--art-c) 9%, #fff);
+}
+
+.tile__art svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: 0;
+}
+
+.tile__name {
+  font-weight: 600;
+}
+
+.tile__price {
+  font-size: 1.12em;
+  font-weight: 700;
+}
+
+.tile__badge {
+  position: absolute;
+  top: 0.6em;
+  right: 0.6em;
+  display: grid;
+  place-items: center;
+  min-width: 2em;
+  height: 2em;
+  border-radius: 9em;
+  background: var(--green);
+  color: #fff;
+}
+
+.tile__badge:empty {
+  display: none;
+}
+
+.cart {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #fff;
+  border-left: 1px solid var(--edge);
+}
+
+.cart__head {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  height: 4.2em;
+  padding-inline: 1.25em;
+  color: var(--soft);
+}
+
+.cart__head strong {
+  font-size: 1.25em;
+  color: var(--ink);
+}
+
+.cart__head u,
+.cart__head button {
+  margin-left: auto;
+  color: var(--green);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.cart__lines {
+  flex: 1;
+  padding-inline: 1.25em;
+  overflow: hidden;
+}
+
+.cart__line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 4.6em;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 4.25em;
+  border-top: 1px solid var(--edge);
+}
+
+.cart__line > :last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.cart__name {
+  font-weight: 600;
+}
+
+.cart__name small {
+  display: block;
+  margin-top: 0.15em;
+  font-size: 0.9em;
+  font-weight: 400;
+  color: var(--soft);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+}
+
+.stepper i {
+  display: grid;
+  place-items: center;
+  width: 2.75em;
+  height: 2.75em;
+  border-radius: 0.5em;
+  background: #f1f1f1;
+}
+
+.stepper .icon {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.stepper b {
+  min-width: 1.75em;
+  text-align: center;
+}
+
+.cart__foot {
+  display: grid;
+  gap: 0.75em;
+  padding: 0.9em 1.25em 1.25em;
+  border-top: 1px solid var(--edge);
+}
+
+.cart__note {
+  font-size: 0.875em;
+  font-weight: 600;
+  color: var(--soft);
+}
+
+.cart__field {
+  display: flex;
+  align-items: center;
+  height: 2.75em;
+  margin-top: -0.3em;
+  padding-inline: 0.8em;
+  border: 1px solid #8c9196;
+  border-radius: 0.5em;
+  color: var(--soft);
+}
+
+.cart__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.cart__total strong {
+  font-size: 2.6em;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.cart__pay {
+  display: grid;
+  place-items: center;
+  height: 3.2em;
+  border-radius: 0.4em;
+  background: var(--green);
+  color: #fff;
+  font-size: 1.2em;
+  font-weight: 700;
+}
+
+.till--card .cart__head {
+  height: 3.4em;
+  padding-inline: 0.9em;
+}
+
+.till--card .cart__head strong {
+  font-size: 1.12em;
+}
+
+.till--card .cart__lines {
+  padding-inline: 0.9em;
+}
+
+.till--card .cart__line {
+  grid-template-columns: 1.1em minmax(0, 1fr) auto;
+  gap: 0.35em;
+  min-height: 2.35em;
+}
+
+.till--card .cart__name {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.till--card .cart__foot {
+  gap: 0.6em;
+  padding: 0.7em 0.9em 0.9em;
+}
+
+.till--card .cart__total strong {
+  font-size: 1.7em;
+}
+
+.till--card .cart__pay {
+  height: 2.5em;
+  width: 100%;
+}
+
+.till--card .cart__pay:hover {
+  background: #006449;
+}
+
+.till--card .cart__pay:disabled {
+  background: #c9cccf;
+  cursor: default;
+}
+
+.cart__empty {
+  flex: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.6em;
+  padding: 1em;
+  text-align: center;
+  color: var(--soft);
+}
+
+.till .cart__empty .icon {
+  width: 2.4em;
+  height: 2.4em;
+}
+
+.cart__paid {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.6em;
+  padding: 0.9em;
+}
+
+.cart__paid i {
+  display: grid;
+  place-items: center;
+  width: 4em;
+  height: 4em;
+  border-radius: 50%;
+  background: #e3f3ea;
+  color: #0b6b41;
+  animation: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.till .cart__paid .icon {
+  width: 2em;
+  height: 2em;
+  stroke-width: 3;
+}
+
+.cart__paid strong {
+  font-size: 1.9em;
+  letter-spacing: -0.02em;
+}
+
+.cart__paid .cart__pay {
+  margin-top: 0.4em;
+  font-size: 1em;
+}
+
+@keyframes pop {
+  from {
+    scale: 0.3;
+  }
+}
+
+/* ───────── The same till as a grey-box draft ───────── */
+
+.is-draft {
+  background: #1b1b1f;
+}
+
+.is-draft .till {
+  --box: #3b3b42;
+  --edge: #303036;
+  background: #1b1b1f;
+}
+
+.is-draft :is(.till__rail, .cart, .tile, .chip, .till__search, .cart__field) {
+  background: #232328;
+  border-color: #35353b;
+  box-shadow: none;
+}
+
+/* Text becomes a bar as long as the text: smaller letters, spaced out to the same width. */
+.is-draft .t {
+  border-radius: 0.3em;
+  background: var(--box);
+  color: transparent;
+  box-decoration-break: clone;
+  font-size: 0.8em;
+  letter-spacing: 0.135em;
+}
+
+.is-draft .till__tab .t {
+  font-size: 0.6em;
+}
+
+.is-draft .icon,
+.is-draft .tile__badge {
+  visibility: hidden;
+}
+
+/* Pictures become the classic crossed box. */
+.is-draft :is(.tile__art, .till__logo, .stepper i) {
+  background:
+    linear-gradient(to top right, transparent calc(50% - 0.7px), #55555e 0 calc(50% + 0.7px), transparent 0),
+    linear-gradient(to bottom right, transparent calc(50% - 0.7px), #55555e 0 calc(50% + 0.7px), transparent 0),
+    #2c2c32;
+}
+
+.is-draft :is(.tile__art, .till__logo) > * {
+  visibility: hidden;
+}
+
+.is-draft .till__logo {
+  border-radius: 0.6em;
+}
+
+.is-draft .chip i {
+  background: var(--box) !important;
+}
+
+.is-draft :is(.pill, .till__tab.is-on, .chip.is-on, .cart__pay) {
+  background: #2f2f36;
+}
+
+.is-draft .tile.is-in {
+  box-shadow: none;
+}
+
+.is-draft u {
+  text-decoration: none;
+}
+
+/* ───────── Tornerie Valbrenta ───────── */
+
+.shop {
+  --navy: #142636;
+  position: relative;
+  height: 100%;
+  background: #fff;
+  color: #1d2329;
+  font-size: calc(100cqw / 40);
+}
+
+.shop__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 3.6em;
+  padding-inline: 1.3em;
+  background: var(--navy);
+  color: #fff;
+}
+
+.shop__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  font-size: 1.05em;
+}
+
+.shop__logo svg {
+  width: 1.9em;
+  stroke-linecap: butt;
+}
+
+.shop__cta {
+  height: 2.7em;
+  padding-inline: 1.2em;
+  border-radius: 0.4em;
+  background: #b4470f;
+  color: #fff;
+  font-weight: 650;
+}
+
+.shop__cta:hover {
+  background: #cc5517;
+}
+
+.shop__nav .shop__cta {
+  height: 2.3em;
+  font-size: 0.95em;
+}
+
+.shop__view {
+  position: absolute;
+  inset: 3.6em 0 0;
+  padding: 1.6em;
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 0.8em;
+  transition: opacity 0.35s, translate 0.45s var(--ease), visibility 0.35s;
+}
+
+.shop[data-view='home'] .shop__home,
+.shop[data-view='form'] .shop__form,
+.shop[data-view='done'] .shop__done {
+  visibility: visible;
+  opacity: 1;
+  translate: 0 0;
+}
+
+.shop__home {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(110deg, #1b3144, #233d53 60%, #15293a);
+  color: #fff;
+}
+
+.shop__home small {
+  font-size: 0.95em;
+  font-weight: 500;
+  color: #f3b48f;
+}
+
+.shop__home strong {
+  max-width: 12em;
+  margin: 0.4em 0 0.75em;
+  font-size: 2.15em;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.shop__shaft {
+  position: absolute;
+  right: -5em;
+  top: 50%;
+  width: 24em;
+  stroke-linecap: butt;
+  translate: 0 -50%;
+  rotate: -24deg;
+}
+
+.shop__shaft rect {
+  stroke: none;
+}
+
+.shop__form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: center;
+  gap: 0.8em 1em;
+  background: #f1f3f5;
+}
+
+.shop__form strong {
+  grid-column: 1 / -1;
+  font-size: 1.6em;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+}
+
+.shop__field small {
+  display: block;
+  margin-bottom: 0.25em;
+  font-size: 0.95em;
+  font-weight: 650;
+}
+
+.shop__field > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6em;
+  height: 2.5em;
+  padding-inline: 0.8em;
+  border: 1px solid #8d98a2;
+  border-radius: 0.4em;
+  background: #fff;
+  white-space: nowrap;
+}
+
+.shop__file > span {
+  position: relative;
+  overflow: hidden;
+}
+
+.shop__file > span::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 0.25em;
+  background: #b4470f;
+  transform-origin: 0 0;
+  scale: 0 1;
+}
+
+.is-sending .shop__file > span::after {
+  scale: 1 1;
+  transition: scale 0.9s linear;
+}
+
+.shop__file em {
+  font-style: normal;
+  color: #5b6670;
+}
+
+.shop__form .shop__cta {
+  align-self: end;
+  height: 2.5em;
+}
+
+.shop__form .shop__cta:disabled {
+  background: #8d98a2;
+  cursor: progress;
+}
+
+.shop__done {
+  display: grid;
+  align-items: center;
+}
+
+.shop__done > div {
+  padding: 1.2em 1.4em 1.4em;
+  border-left: 0.35em solid #0b7a3b;
+  border-radius: 0.4em;
+  background: #f1f3f5;
+}
+
+.shop__done strong {
+  font-size: 2em;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+}
+
+.shop__done p {
+  margin: 0.5em 0 1em;
+  font-size: 1.1em;
+  line-height: 1.4;
+}
+
+.shop__done button {
+  color: #1f3a52;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ───────── Zoo API ───────── */
+
+.api {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100%;
+  padding: 1.1em;
+  gap: 0.9em;
+  background: #0b0d12;
+  color: #dfe5ee;
+  font: 500 calc(100cqw / 40) / 1.45 ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+
+.api__routes {
+  display: flex;
+  gap: 0.5em;
+}
+
+.api__routes button {
+  height: 2.5em;
+  padding-inline: 0.7em;
+  border: 1px solid #262b36;
+  border-radius: 0.5em;
+  color: #98a3b5;
+  font-size: 0.93em;
+  white-space: nowrap;
+}
+
+.api__routes b {
+  color: #5fd39a;
+  font-weight: 600;
+}
+
+.api__routes button:hover,
+.api__routes button[aria-pressed='true'] {
+  background: #1b2030;
+  color: #fff;
+}
+
+.api__answer {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.api__answer pre {
+  margin: 0;
+  font: inherit;
+  font-size: 1.08em;
+}
+
+.api__answer i {
+  font-style: normal;
+  color: #8fb8ff;
+}
+
+.api__answer b {
+  font-weight: inherit;
+  color: #f7b58b;
+}
+
+.api__answer em {
+  font-style: normal;
+  color: #5fd39a;
+}
+
+.api__status {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0.2em 0.7em;
+  border-radius: 0.4em;
+  background: #12301f;
+  color: #5fd39a;
+}
+
+.api__pipeline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.9em;
+  border-top: 1px solid #262b36;
+}
+
+.api__pipeline ol {
+  display: flex;
+  gap: 0.95em;
+}
+
+.api__pipeline li {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  color: #98a3b5;
+  white-space: nowrap;
+}
+
+.api__pipeline li::before {
+  content: '';
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 50%;
+  background: #333a48;
+}
+
+.api__pipeline li.is-done {
+  color: #dfe5ee;
+}
+
+.api__pipeline li.is-done::before {
+  background: #5fd39a;
+}
+
+.api__pipeline li.is-running {
+  color: #fff;
+}
+
+.api__pipeline li.is-running::before {
+  background: #ffb454;
+  animation: blink 0.5s infinite alternate;
+}
+
+@keyframes blink {
+  to {
+    opacity: 0.35;
+  }
+}
+
+.api__pipeline button {
+  height: 2.5em;
+  padding-inline: 0.9em;
+  border-radius: 0.5em;
+  background: #dfe5ee;
+  color: #0b0d12;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.api__pipeline button:hover {
+  background: #fff;
+}
