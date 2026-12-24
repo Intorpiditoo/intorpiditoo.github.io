@@ -11,6 +11,11 @@ export function initReplay() {
   let key = 'replay.done';
   const say = (next) => () => {
     key = next;
+    caption.style.minHeight = '';
+    caption.textContent = t('replay.done');
+    if (key === 'replay.done') return;
+    // The last caption is the longest, three lines on a phone: the others keep its room, so the page does not jump.
+    caption.style.minHeight = `${caption.offsetHeight}px`;
     caption.textContent = t(key);
   };
   document.addEventListener('lang:change', () => say(key)());
