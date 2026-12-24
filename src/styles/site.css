@@ -53,6 +53,11 @@ ol {
   list-style: none;
 }
 
+/* Clipping only the body is not enough on iPhones: the page would still slide sideways. */
+html {
+  overflow-x: clip;
+}
+
 body {
   background: var(--page);
   color: var(--text);
