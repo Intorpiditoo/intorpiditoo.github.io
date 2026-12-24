@@ -3,7 +3,7 @@
 export default {
   'page.title': 'Federico · Portfolio',
   'page.description':
-    'Portfolio di Fede, full stack developer. App, siti, API e agenti AI che tolgono di mezzo i compiti ripetitivi.',
+    'Portfolio di Fede, AI-native full stack developer. App, siti, API e agenti AI che tolgono di mezzo i compiti ripetitivi.',
 
   'nav.skip': 'Vai ai progetti',
   'nav.label': 'Sezioni',
@@ -16,12 +16,12 @@ export default {
   'lang.code': 'EN', // the button names the other language
   'lang.name': 'English',
 
-  'hero.what': 'Full stack developer',
+  'hero.what': 'AI-native <br>full stack developer',
   'hero.makes': 'Web app · API · agenti',
   'hero.free': 'Disponibile per <br>nuovi progetti',
   'hero.portrait': 'Ritratto di Fede, capelli scuri e ricci, illuminato di rosso da un lato',
   'hero.hi': 'Ciao, sono',
-  'hero.role': 'Full stack developer &amp; agenti AI',
+  'hero.role': 'AI-native full stack developer',
   'hero.intro': 'La mattina seguo ordini e magazzino.<br>Poi creo software che fa risparmiare tempo.',
   'hero.cta': 'Vedi i progetti',
   'hero.line': 'Ogni compito ripetuto.<br>Un agente.',
