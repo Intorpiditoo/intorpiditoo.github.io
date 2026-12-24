@@ -9,7 +9,7 @@ Il mio portfolio: una pagina sola che si costruisce dal vivo davanti a chi la ap
 ## Cosa si può provare
 
 - **Costruzione dal vivo:** all'inizio la pagina è vuota. Diciotto cursori, che più avanti diventano 22, disegnano i riquadri e li riempiono: i testi si scrivono lettera per lettera, i numeri contano, le immagini compaiono. L'isola in basso dice a che punto sono e fa ripartire tutto.
-- **Modalità film:** con [`?film`](https://intorpiditoo.github.io/?film) nell'indirizzo, o premendo F, la pagina scorre da sola mentre gli agenti lavorano.
+- **Modalità film:** con il pulsante ▶ nell'isola, con il tasto F o con [`?film`](https://intorpiditoo.github.io/?film) nell'indirizzo, la pagina scorre da sola mentre gli agenti lavorano.
 - **Dalla bozza al sito finito:** un cursore da trascinare trasforma la bozza grigia di un'app nella schermata finita.
 - **Due lingue:** inglese e italiano, con il pulsante nell'isola.
 - **Movimento ridotto:** con questa impostazione attiva nel sistema, la pagina appare subito intera e senza agenti.

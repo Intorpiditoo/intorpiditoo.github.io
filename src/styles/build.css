@@ -317,6 +317,7 @@ body {
 }
 
 .lang,
+.status__film,
 .status__replay {
   position: relative;
   display: grid;
@@ -331,21 +332,34 @@ body {
 
 /* Easy to press with a thumb too: the buttons take the whole height of the island. */
 .lang::before,
+.status__film::before,
 .status__replay::before {
   content: '';
   position: absolute;
   inset: -6px 0;
 }
 
+.status__film,
 .status__replay {
   margin-left: -14px;
 }
 
-.status__replay svg {
+:is(.status__film, .status__replay) svg {
   width: 16px;
 }
 
+/* Play, and pause while the film runs. */
+.status__film svg {
+  fill: currentColor;
+}
+
+.status__film[aria-pressed='false'] path:last-child,
+.status__film[aria-pressed='true'] path:first-child {
+  display: none;
+}
+
 .lang:hover,
+.status__film:hover,
 .status__replay:hover {
   background: var(--line);
   color: var(--orange);
@@ -373,10 +387,26 @@ body {
   }
 }
 
-@media (max-width: 350px) {
+@media (max-width: 380px) {
   .status {
     gap: 5px;
     padding-inline: 9px 2px;
+    font-size: 12px;
+  }
+
+  .status__film,
+  .status__replay {
+    margin-left: -13px;
+  }
+}
+
+/* On the smallest phones the cursor before the number stands for the word "agents". */
+@media (max-width: 345px) {
+  .status__agents {
+    font-size: 0;
+  }
+
+  .status__agents b {
     font-size: 12px;
   }
 }

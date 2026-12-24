@@ -117,11 +117,12 @@ export default {
   'footer.made': 'Fatto con Vite, GSAP e Lenis.',
   'footer.top': 'Torna su',
 
-  'status.label': 'Stato della costruzione e lingua',
+  'status.label': 'Stato della costruzione e comandi',
   'status.agent': '<b>{n}</b> agente',
   'status.agents': '<b>{n}</b> agenti',
   'status.layers': '<b>{n}</b> / {total} livelli',
   'status.building': 'In corso',
   'status.live': 'Online',
+  'status.film': 'Avvia il film: la pagina scorre da sola (F)',
   'status.replay': 'Rivedi tutta la pagina',
 };

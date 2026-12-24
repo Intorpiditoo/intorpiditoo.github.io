@@ -1,5 +1,6 @@
 // The film: the page scrolls by itself while the agents build, ready to be recorded.
-// It starts with ?film in the address or with the F key. F again, Esc, a click or any scroll gives the page back.
+// It starts with the play button in the island, the F key or ?film in the address.
+// F again, Esc, a click or any scroll gives the page back.
 
 import { gsap } from 'gsap';
 import { activity, replay } from './build.js';
@@ -14,6 +15,7 @@ const LEAVE = ['Escape', 'Tab', ' ', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown
 
 const shield = document.createElement('div'); // covers the page: no pointer, and nothing lights up under it
 shield.className = 'shield';
+const button = document.querySelector('.status__film'); // play, or pause while the film runs
 
 let filming = false;
 let over = false; // the page is finished: the pointer comes back as soon as the mouse moves
@@ -29,12 +31,15 @@ export function initFilm() {
 
   addEventListener('keydown', ({ key, target, repeat, ctrlKey, metaKey, altKey }) => {
     if (repeat || ctrlKey || metaKey || altKey) return; // Ctrl+F still searches the page
-    if (key.toLowerCase() === 'f' && !target.closest('input')) filming && !over ? stop() : start();
+    if (key.toLowerCase() === 'f' && !target.closest('input')) toggle();
     else if (LEAVE.includes(key)) stop();
   });
   // The last push of the wheel just before pressing F does not count.
   addEventListener('wheel', () => performance.now() - began > 1000 && stop(), { passive: true });
+  button.addEventListener('click', toggle);
   shield.addEventListener('pointerdown', stop);
+  // A tap stops the film and nothing more: without this it would also press what is under the finger.
+  shield.addEventListener('touchend', (event) => !over && event.cancelable && event.preventDefault());
   shield.addEventListener('pointermove', ({ movementX, movementY }) => over && (movementX || movementY) && stop());
 
   if (new URLSearchParams(location.search).has('film')) {
@@ -44,11 +49,17 @@ export function initFilm() {
   }
 }
 
+function toggle() {
+  if (filming && !over) stop();
+  else start();
+}
+
 function start() {
   if (['finale', 'done'].includes(activity())) replay(); // nothing left to build: from the beginning
   document.activeElement.blur(); // no focus ring in the film
   filming = view.filming = true;
   over = false;
+  button.setAttribute('aria-pressed', true);
   at = scrollY;
   push = speed = 0;
   began = performance.now();
@@ -59,7 +70,8 @@ function start() {
 
 function stop() {
   if (!filming) return;
-  filming = view.filming = over = false;
+  filming = view.filming = false;
+  button.setAttribute('aria-pressed', false);
   shield.remove();
   gsap.ticker.remove(roll);
 }
@@ -84,6 +96,7 @@ function roll(time, delta) {
 
   if (doing === 'done') {
     over = true;
+    button.setAttribute('aria-pressed', false);
     gsap.ticker.remove(roll);
   }
 }

@@ -282,8 +282,8 @@
       <a data-build="text" class="link" href="#top" data-i18n="footer.top">Back to top</a>
     </footer>
 
-    <!-- ───────── The island: how the live build is going (build.js writes it), the language and the replay ───────── -->
-    <div class="status" role="group" aria-label="Build status and language" data-i18n-attr="aria-label:status.label" hidden>
+    <!-- ───────── The island: how the live build is going (build.js writes it), the language, the film and the replay ───────── -->
+    <div class="status" role="group" aria-label="Build status and controls" data-i18n-attr="aria-label:status.label" hidden>
       <svg class="status__icon" viewBox="0 0 30 32" aria-hidden="true"><path d="M3 3v24.500l6.900-6.100h13.300z" /></svg>
       <span class="status__agents"></span>
       <span class="status__layers"></span>
@@ -291,6 +291,9 @@
       <span class="status__state"></span>
       <!-- It is written in the language it leads to. -->
       <button type="button" class="lang" lang="it" title="Italiano" data-i18n="lang.code" data-i18n-attr="title:lang.name">IT</button>
+      <button type="button" class="status__film" aria-pressed="false" aria-label="Play the film: the page scrolls by itself (F)" title="Play the film: the page scrolls by itself (F)" data-i18n-attr="aria-label:status.film; title:status.film">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l14 9-14 9z" /><path d="M6 4h3.500v16H6zM14.500 4H18v16h-3.500z" /></svg>
+      </button>
       <button type="button" class="status__replay" aria-label="Replay the whole page" title="Replay the whole page" data-i18n-attr="aria-label:status.replay; title:status.replay">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.700L3 8M3 3v5h5" /></svg>
       </button>
