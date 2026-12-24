@@ -19,6 +19,7 @@ const button = document.querySelector('.status__film'); // play, or pause while 
 
 let filming = false;
 let over = false; // the page is finished: the pointer comes back as soon as the mouse moves
+let waited = false; // it waits for the hero once, before setting off
 let doing = '';
 let at = 0;
 let push = 0;
@@ -58,7 +59,7 @@ function start() {
   if (['finale', 'done'].includes(activity())) replay(); // nothing left to build: from the beginning
   document.activeElement.blur(); // no focus ring in the film
   filming = view.filming = true;
-  over = false;
+  over = waited = false;
   button.setAttribute('aria-pressed', true);
   at = scrollY;
   push = speed = 0;
@@ -79,7 +80,10 @@ function stop() {
 /** Moves the page by one frame. */
 function roll(time, delta) {
   const seconds = Math.min(delta, 50) / 1000;
-  const now = activity();
+  let now = activity();
+  // On a phone the hero is taller than the screen: the rest of it is built on the way, like everything else.
+  if (now !== 'hero') waited = true;
+  else if (waited) now = 'building';
   if (now !== doing) {
     hold = SPEED[now] > push && doing !== 'hero' ? HOLD : 0;
     doing = now;
